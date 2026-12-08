@@ -4,8 +4,8 @@ Sitio estático de una sola página: `index.html` (HTML + CSS + JS en línea, si
 
 ## Reglas
 - Contenido del sitio en inglés; conversación con la dueña en español.
-- Estilo: minimalista premium tipo Apple. Blanco/negro, un solo acento dorado (`--gold`), Inter, mucho aire. No agregar colores nuevos ni emojis.
-- Debe funcionar en modo claro y oscuro (`light-dark()` en `:root`) y en móvil (≥360px sin scroll horizontal).
+- Estilo: minimalista premium tipo Apple, **solo modo oscuro**. Fondo `#0a0a0a`, bandas `#111`, tarjetas `#141414` con borde `#222`, texto `#f5f5f7` y secundario `#8e8e93` (variables en `:root`). Un solo acento dorado (`--gold`), usado con poca frecuencia. Inter, mucho aire. Ninguna sección, tarjeta ni fondo en blanco; no agregar colores nuevos ni emojis.
+- Debe funcionar en móvil (≥360px sin scroll horizontal).
 - Respetar `prefers-reduced-motion`.
 - No publicar nombres de clientes (p. ej. usar "key enterprise account"). No inventar métricas: todo número debe venir del CV.
 - Datos de contenido viven en arrays dentro del `<script>` (range, sys, climb, kit): editar ahí.
