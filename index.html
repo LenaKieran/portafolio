@@ -39,11 +39,13 @@ nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,t
 nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;min-height:52px}
 nav b{font-weight:600;font-size:16px;margin-right:auto;letter-spacing:-.01em}
 nav b a{display:inline;color:var(--ink);font-size:inherit;padding:10px 0}
-.lang{display:flex;align-items:center}
-.lang button{background:none;border:0;cursor:pointer;min-height:44px;min-width:30px;padding:0 4px;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--mute)}
+.lang{display:flex;align-items:center;gap:18px;margin-left:8px}
+.lang::before{content:"";width:1px;height:20px;background:#333}
+.lang .pill{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #333;border-radius:999px}
+.lang svg{width:14px;height:14px;margin:0 4px 0 7px;flex:none;color:var(--mute)}
+.lang button{background:none;border:0;cursor:pointer;min-height:30px;min-width:36px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--mute);transition:background .2s,color .2s}
 .lang button:hover{color:var(--ink)}
-.lang button[aria-pressed=true]{color:var(--ink)}
-.lang i{font-style:normal;color:var(--faint);font-size:11px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav a{font-size:13.5px;color:var(--mute);text-decoration:none;padding:10px 0}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -194,7 +196,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:960px){.meth{grid-template-columns:repeat(2,minmax(0,1fr))}.climb{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
 @media(max-width:820px){.case,.rg,.sx,.kit,.end .ec{grid-template-columns:minmax(0,1fr)}.end{padding-top:0}.end .ec{gap:44px}.end .ec>.ph{margin-inline:calc(-1*max(24px,env(safe-area-inset-left,0px)))}.end .ph img{border-radius:0}.rp{position:static;min-height:0}.rl{display:flex;flex-wrap:wrap;gap:2px 18px}.rl button{width:auto;font-size:20px;min-height:44px}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:6px}.tabs button{flex:none;max-width:78vw;scroll-snap-align:start;background:var(--panel)}.stage{min-height:0}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){body{font-size:16px}nav .w{gap:4px 14px}.cards{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.keep{display:inline}.meth{grid-template-columns:minmax(0,1fr)}.ba,.kpis{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr);gap:4px}.fig{height:500px}.climb{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:400px){nav a.keep[href="#systems"]{display:none}}
+@media(max-width:1080px){nav a:not(.keep){display:none}}
+@media(max-width:440px){nav a.keep{display:none}nav b a.keep{display:inline}.lang{gap:12px}.lang::before{height:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.end .ph img{opacity:1;transform:none;transition:none}.chaos circle,.meter .tr b{transition:none}.fade{animation:none}.prog{display:none}}
 </style>
 </head>
@@ -208,7 +211,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <a href="#path" data-i="nPath">Path</a>
   <a href="#toolkit" data-i="nToolkit">Toolkit</a>
   <a href="#contact" class="keep" data-i="nContact">Contact</a>
-  <div class="lang" role="group" aria-label="Language" data-ia="aria-label:langAria"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><i aria-hidden="true">·</i><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><i aria-hidden="true">·</i><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button></div>
+  <div class="lang" role="group" aria-label="Language" data-ia="aria-label:langAria"><div class="pill"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c1.8 1.8 2.7 4 2.7 6.4S9.8 12.6 8 14.4M8 1.6C6.2 3.4 5.3 5.6 5.3 8s.9 4.6 2.7 6.4"/></svg><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button></div></div>
 </div></nav>
 
 <header class="hero" id="top">
