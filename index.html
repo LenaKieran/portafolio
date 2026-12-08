@@ -63,9 +63,10 @@ h2{font-size:clamp(36px,5.2vw,60px);letter-spacing:-.03em}
 .cap{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
 .big{font-size:clamp(30px,4.6vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.1;max-width:20ch;text-wrap:balance}
 .big span{color:var(--mute)}
-.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 80px;align-items:end}
-.story p.t{color:var(--mute);font-size:18px;max-width:46ch}
-.story p.t+p.t{margin-top:16px}
+.story{display:grid;gap:clamp(64px,9vw,120px)}
+.beat h2{font-size:clamp(40px,6.2vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:16ch}
+.beat p.t{color:var(--mute);font-size:clamp(18px,1.9vw,21px);line-height:1.5;max-width:50ch;margin-top:24px}
+.beat .pay{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;margin-top:22px}
 .case{margin-top:clamp(56px,8vw,96px);background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 48px}
 .case h3{font-size:clamp(26px,3vw,34px)}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:20px}
@@ -186,7 +187,7 @@ h2{font-size:clamp(36px,5.2vw,60px);letter-spacing:-.03em}
 footer{padding:22px 0;color:var(--mute);font-size:13px;background:var(--bg);border-top:1px solid var(--line)}
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:960px){.meth{grid-template-columns:repeat(2,minmax(0,1fr))}.climb{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
-@media(max-width:820px){.story,.case,.rg,.sx,.kit,.end .ec{grid-template-columns:minmax(0,1fr)}.end{padding-top:0}.end .ec{gap:44px}.end .ec>.ph{margin-inline:calc(-1*max(24px,env(safe-area-inset-left,0px)))}.end .ph img{border-radius:0}.rp{position:static;min-height:0}.rl{display:flex;flex-wrap:wrap;gap:2px 18px}.rl button{width:auto;font-size:20px;min-height:44px}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:6px}.tabs button{flex:none;max-width:78vw;scroll-snap-align:start;background:var(--panel)}.stage{min-height:0}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.case,.rg,.sx,.kit,.end .ec{grid-template-columns:minmax(0,1fr)}.end{padding-top:0}.end .ec{gap:44px}.end .ec>.ph{margin-inline:calc(-1*max(24px,env(safe-area-inset-left,0px)))}.end .ph img{border-radius:0}.rp{position:static;min-height:0}.rl{display:flex;flex-wrap:wrap;gap:2px 18px}.rl button{width:auto;font-size:20px;min-height:44px}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:6px}.tabs button{flex:none;max-width:78vw;scroll-snap-align:start;background:var(--panel)}.stage{min-height:0}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){body{font-size:16px}.cards{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.keep{display:inline}.meth{grid-template-columns:minmax(0,1fr)}.ba,.kpis{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr);gap:4px}.fig{height:500px}.climb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.end .ph img{opacity:1;transform:none;transition:none}.chaos circle,.meter .tr b{transition:none}.fade{animation:none}.prog{display:none}}
 </style>
@@ -220,10 +221,18 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="story" class="pn">
   <div class="w">
     <div class="story">
-      <p class="big">Five years in solar taught me one thing. <span>Every customer complaint is a signal from a broken system.</span></p>
-      <div>
-        <p class="t">I started in customer experience at a solar installer, the person customers called when an installation ran late. Four promotions later, through Customer Success, Support and utility interconnection, I kept asking the same question: why does this keep happening?</p>
-        <p class="t">Today I answer it as a Business Operations Manager. I trace problems to their root in the data, design the plan, and build the tools that fix them, using AI to move at the speed of a whole team.</p>
+      <div class="beat">
+        <h2>Six installations a day. Zero room for error.</h2>
+        <p class="t">I started as an Installation Analyst at a solar installer, owning every project from contract to switch-on. When something broke, I fixed it in real time. Not tomorrow. Now.</p>
+        <p class="pay">Happy clients. Green OKRs. Confident investors.</p>
+      </div>
+      <div class="beat">
+        <h2>Then I asked a better question.</h2>
+        <p class="t">Four promotions later, through Customer Success, Support and utility interconnection, one thing kept bothering me: why does this keep happening?</p>
+      </div>
+      <div class="beat">
+        <h2>Today, I answer it.</h2>
+        <p class="t">As a Business Operations Manager, I find the root in the data, design the plan, and build the system that fixes it. With AI, I move at the speed of a whole team.</p>
       </div>
     </div>
     <div class="case" id="case">
