@@ -39,6 +39,11 @@ nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,t
 nav .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;min-height:52px}
 nav b{font-weight:600;font-size:16px;margin-right:auto;letter-spacing:-.01em}
 nav b a{display:inline;color:var(--ink);font-size:inherit;padding:10px 0}
+.lang{display:flex;align-items:center}
+.lang button{background:none;border:0;cursor:pointer;min-height:44px;min-width:30px;padding:0 4px;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--mute)}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{color:var(--ink)}
+.lang i{font-style:normal;color:var(--faint);font-size:11px}
 nav a{font-size:13.5px;color:var(--mute);text-decoration:none;padding:10px 0}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -188,33 +193,35 @@ footer{padding:22px 0;color:var(--mute);font-size:13px;background:var(--bg);bord
 footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:960px){.meth{grid-template-columns:repeat(2,minmax(0,1fr))}.climb{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
 @media(max-width:820px){.case,.rg,.sx,.kit,.end .ec{grid-template-columns:minmax(0,1fr)}.end{padding-top:0}.end .ec{gap:44px}.end .ec>.ph{margin-inline:calc(-1*max(24px,env(safe-area-inset-left,0px)))}.end .ph img{border-radius:0}.rp{position:static;min-height:0}.rl{display:flex;flex-wrap:wrap;gap:2px 18px}.rl button{width:auto;font-size:20px;min-height:44px}.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:6px}.tabs button{flex:none;max-width:78vw;scroll-snap-align:start;background:var(--panel)}.stage{min-height:0}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){body{font-size:16px}.cards{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.keep{display:inline}.meth{grid-template-columns:minmax(0,1fr)}.ba,.kpis{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr);gap:4px}.fig{height:500px}.climb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:16px}nav .w{gap:4px 14px}.cards{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.keep{display:inline}.meth{grid-template-columns:minmax(0,1fr)}.ba,.kpis{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr);gap:4px}.fig{height:500px}.climb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){nav a.keep[href="#systems"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.end .ph img{opacity:1;transform:none;transition:none}.chaos circle,.meter .tr b{transition:none}.fade{animation:none}.prog{display:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="w">
+<nav aria-label="Sections" data-ia="aria-label:navAria"><div class="w">
   <b><a href="#top" class="keep">Luisen Moro</a></b>
-  <a href="#story">Story</a>
-  <a href="#range">Range</a>
-  <a href="#method">Method</a>
-  <a href="#systems" class="keep">Systems</a>
-  <a href="#path">Path</a>
-  <a href="#toolkit">Toolkit</a>
-  <a href="#contact" class="keep">Contact</a>
+  <a href="#story" data-i="nStory">Story</a>
+  <a href="#range" data-i="nRange">Range</a>
+  <a href="#method" data-i="nMethod">Method</a>
+  <a href="#systems" class="keep" data-i="nSystems">Systems</a>
+  <a href="#path" data-i="nPath">Path</a>
+  <a href="#toolkit" data-i="nToolkit">Toolkit</a>
+  <a href="#contact" class="keep" data-i="nContact">Contact</a>
+  <div class="lang" role="group" aria-label="Language" data-ia="aria-label:langAria"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><i aria-hidden="true">·</i><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><i aria-hidden="true">·</i><button type="button" data-l="nl" lang="nl" aria-pressed="false">NL</button></div>
 </div></nav>
 
 <header class="hero" id="top">
   <div class="w" style="padding-top:clamp(64px,9vw,120px)">
     <h1>Luisen Moro</h1>
     <p class="role">Business Operations Manager</p>
-    <p class="tag">Operations, engineered.</p>
-    <p class="sub">I read the data, design the strategy and build the system that delivers it. Usually in the same week.</p>
-    <div class="cta"><a class="btn" href="#systems">See the systems</a><a class="lk" href="#contact">Get in touch ›</a></div>
+    <p class="tag" data-i="tag">Operations, engineered.</p>
+    <p class="sub" data-i="sub">I read the data, design the strategy and build the system that delivers it. Usually in the same week.</p>
+    <div class="cta"><a class="btn" href="#systems" data-i="cta1">See the systems</a><a class="lk" href="#contact" data-i="cta2">Get in touch ›</a></div>
   </div>
   <div class="w">
-    <div class="fig" id="fig" role="img" aria-label="Diagram: data from HubSpot, Zendesk, Freshdesk and field messages flows through the systems I build with n8n, NocoDB and Claude, into SLA alerts, dashboards, smart routing and AI assistants."><svg id="sv"></svg></div>
-    <p class="cap">How I work: scattered data in, one operating system out.</p>
+    <div class="fig" id="fig" role="img" data-ia="aria-label:figAria" aria-label="Diagram: data from HubSpot, Zendesk, Freshdesk and field messages flows through the systems I build with n8n, NocoDB and Claude, into SLA alerts, dashboards, smart routing and AI assistants."><svg id="sv"></svg></div>
+    <p class="cap" data-i="cap">How I work: scattered data in, one operating system out.</p>
   </div>
 </header>
 
@@ -222,31 +229,31 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="w">
     <div class="story">
       <div class="beat">
-        <h2>Six installations a day. Zero room for error.</h2>
-        <p class="t">I started as an Installation Analyst at a solar installer, owning every project from contract to switch-on. When something broke, I fixed it in real time. Not tomorrow. Now.</p>
-        <p class="pay">Happy clients. Green OKRs. Confident investors.</p>
+        <h2 data-i="s1h">Six installations a day. Zero room for error.</h2>
+        <p class="t" data-i="s1p">I started as an Installation Analyst at a solar installer, owning every project from contract to switch-on. When something broke, I fixed it in real time. Not tomorrow. Now.</p>
+        <p class="pay" data-i="s1pay">Happy clients. Green OKRs. Confident investors.</p>
       </div>
       <div class="beat">
-        <h2>Then I asked a better question.</h2>
-        <p class="t">Four promotions later, through Customer Success, Support and utility interconnection, one thing kept bothering me: why does this keep happening?</p>
+        <h2 data-i="s2h">Then I asked a better question.</h2>
+        <p class="t" data-i="s2p">Four promotions later, through Customer Success, Support and utility interconnection, one thing kept bothering me: why does this keep happening?</p>
       </div>
       <div class="beat">
-        <h2>Today, I answer it.</h2>
-        <p class="t">As a Business Operations Manager, I find the root in the data, design the plan, and build the system that fixes it. With AI, I move at the speed of a whole team.</p>
+        <h2 data-i="s3h">Today, I answer it.</h2>
+        <p class="t" data-i="s3p">As a Business Operations Manager, I find the root in the data, design the plan, and build the system that fixes it. With AI, I move at the speed of a whole team.</p>
       </div>
     </div>
     <div class="case" id="case">
       <div>
-        <p class="lbl" style="margin:0 0 10px">A real example</p>
-        <h3>6,600 messages. One enterprise client. Everyone blaming someone else.</h3>
-        <div class="seg" role="group" aria-label="Show state"><button type="button" id="bBefore" aria-pressed="true">Before</button><button type="button" id="bAfter" aria-pressed="false">After 21 days</button></div>
-        <div class="chaos" id="chaos" role="img" aria-label="Dots represent field messages. Before, they are scattered and 69% are gold, meaning frictions caused by us. After, they are sorted into columns by root cause and only 33% are gold."><svg id="cz"></svg></div>
+        <p class="lbl" style="margin:0 0 10px" data-i="caseLbl">A real example</p>
+        <h3 data-i="caseH">6,600 messages. One enterprise client. Everyone blaming someone else.</h3>
+        <div class="seg" role="group" aria-label="Show state" data-ia="aria-label:segAria"><button type="button" id="bBefore" aria-pressed="true" data-i="bBefore">Before</button><button type="button" id="bAfter" aria-pressed="false" data-i="bAfter">After 21 days</button></div>
+        <div class="chaos" id="chaos" role="img" data-ia="aria-label:chaosAria" aria-label="Dots represent field messages. Before, they are scattered and 69% are gold, meaning frictions caused by us. After, they are sorted into columns by root cause and only 33% are gold."><svg id="cz"></svg></div>
       </div>
       <dl class="side">
-        <div class="stt"><dt>Field messages</dt><dd id="s1">6,600+<small id="s1s">scattered across chats, no structure</small></dd></div>
-        <div class="stt"><dt>Frictions caused by us</dt><dd class="ch" id="s2">69%<small id="s2s">nobody could prove which were ours</small></dd></div>
-        <div class="stt"><dt>Root causes</dt><dd class="ch" id="s3">Unknown<small id="s3s">every team pointed at another</small></dd></div>
-        <div class="stt"><dt>Time</dt><dd id="s4">Day 0<small id="s4s">a key enterprise account at risk</small></dd></div>
+        <div class="stt"><dt data-i="d1">Field messages</dt><dd id="s1">6,600+<small id="s1s">scattered across chats, no structure</small></dd></div>
+        <div class="stt"><dt data-i="d2">Frictions caused by us</dt><dd class="ch" id="s2">69%<small id="s2s">nobody could prove which were ours</small></dd></div>
+        <div class="stt"><dt data-i="d3">Root causes</dt><dd class="ch" id="s3">Unknown<small id="s3s">every team pointed at another</small></dd></div>
+        <div class="stt"><dt data-i="d4">Time</dt><dd id="s4">Day 0<small id="s4s">a key enterprise account at risk</small></dd></div>
       </dl>
     </div>
   </div>
@@ -254,10 +261,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section id="range">
   <div class="w">
-    <h2>One profile. Ten disciplines.</h2>
-    <p class="intro">Most operations people come from one side of the business. I have worked across all of them, and each one left a result.</p>
+    <h2 data-i="rangeH">One profile. Ten disciplines.</h2>
+    <p class="intro" data-i="rangeI">Most operations people come from one side of the business. I have worked across all of them, and each one left a result.</p>
     <div class="rg">
-      <ul class="rl" id="rl" role="tablist" aria-label="Disciplines"></ul>
+      <ul class="rl" id="rl" role="tablist" aria-label="Disciplines" data-ia="aria-label:rangeAria"></ul>
       <div class="rp" id="rp" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
@@ -265,23 +272,18 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section id="method" class="pn">
   <div class="w">
-    <h2>Think. Plan. Build. Amplify.</h2>
-    <p class="intro">Strategy and execution usually sit with different people. I do both, with AI as a working partner at every step.</p>
-    <div class="meth">
-      <div class="ms"><i>Step 1</i><h3>Analyze</h3><p>Go to the raw data first and find the root cause, not the loudest symptom.</p><div class="ex"><em>Example: field friction</em><b>6,600+</b><span>messages classified by cause to prove which frictions were ours</span></div></div>
-      <div class="ms"><i>Step 2</i><h3>Strategize</h3><p>Turn findings into goals with real baselines and one owner each.</p><div class="ex"><em>Example: company OKRs</em><b>11 → 53</b><span>installations a month, with SLA key results fed live from HubSpot</span></div></div>
-      <div class="ms"><i>Step 3</i><h3>Build</h3><p>Ship the tool myself, connected through APIs and automation. Days, not quarters.</p><div class="ex"><em>Example: SLA ticketing</em><b>&lt;10 days</b><span>from blank page to 13 live SLAs with Slack alerts</span></div></div>
-      <div class="ms"><i>Step 4</i><h3>Amplify with AI</h3><p>Claude and Claude Code to analyze, write and code faster, and assistants that spread expertise.</p><div class="ex"><em>Example: AI assistants</em><b>5 × 90%</b><span>assistants shipped, each held to a 90% evaluation bar</span></div></div>
-    </div>
+    <h2 data-i="methH">Think. Plan. Build. Amplify.</h2>
+    <p class="intro" data-i="methI">Strategy and execution usually sit with different people. I do both, with AI as a working partner at every step.</p>
+    <div class="meth" id="meth"></div>
   </div>
 </section>
 
 <section id="systems">
   <div class="w">
-    <h2>Problems in. Systems out.</h2>
-    <p class="intro">Nine things that were broken, what I built, how long it took and what it changed. Pick one.</p>
+    <h2 data-i="sysH">Problems in. Systems out.</h2>
+    <p class="intro" data-i="sysI">Nine things that were broken, what I built, how long it took and what it changed. Pick one.</p>
     <div class="sx">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Systems"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Systems" data-ia="aria-label:sysAria"></div>
       <div class="stage" id="stage" role="tabpanel"></div>
     </div>
   </div>
@@ -289,163 +291,1920 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section id="impact" class="pn">
   <div class="w">
-    <h2>If you remember nine numbers.</h2>
-    <p class="intro">The short version of everything above.</p>
+    <h2 data-i="numH">If you remember nine numbers.</h2>
+    <p class="intro" data-i="numI">The short version of everything above.</p>
     <div class="nums">
-      <div><b data-c="52" data-p="−" data-s="%">−52%</b><span>frictions caused by us on a key enterprise account, cut from 69% to 33% in 21 days</span></div>
-      <div><b data-c="100" data-s="%">100%</b><span>of misrouted tickets and alerts eliminated, rebuilt within a 20-hour budget</span></div>
-      <div><b data-c="10" data-p="&lt;" data-s="days">&lt;10<small>days</small></b><span>from idea to a live ticketing system with 13 SLAs</span></div>
-      <div><b data-c="92" data-s="%">92%</b><span>of open Engineering tickets exposed as overdue by a dashboard I built on the HubSpot API</span></div>
-      <div><b data-c="90" data-p="&gt;" data-s="%">&gt;90%</b><span>CSAT sustained while leading Customer Support</span></div>
-      <div><b data-c="8" data-s="quarters">8<small>quarters</small></b><span>in a row recognized as top performer</span></div>
-      <div><b data-c="6000" data-s="+">6,000+</b><span>solar systems supported by a Support team of three</span></div>
-      <div><b data-c="3000" data-s="+">3,000+</b><span>installations managed as an analyst, six a day, Monday to Friday</span></div>
-      <div><b data-c="4" data-p="~" data-s="MW">~4<small>MW</small></b><span>interconnected to the grid as Interconnection Manager</span></div>
+      <div><b data-c="52" data-p="−" data-s="%">−52%</b><span data-i="n1">frictions caused by us on a key enterprise account, cut from 69% to 33% in 21 days</span></div>
+      <div><b data-c="100" data-s="%">100%</b><span data-i="n2">of misrouted tickets and alerts eliminated, rebuilt within a 20-hour budget</span></div>
+      <div><b data-c="10" data-p="&lt;" data-s="days" data-u="uDays">&lt;10<small>days</small></b><span data-i="n3">from idea to a live ticketing system with 13 SLAs</span></div>
+      <div><b data-c="92" data-s="%">92%</b><span data-i="n4">of open Engineering tickets exposed as overdue by a dashboard I built on the HubSpot API</span></div>
+      <div><b data-c="90" data-p="&gt;" data-s="%">&gt;90%</b><span data-i="n5">CSAT sustained while leading Customer Support</span></div>
+      <div><b data-c="8" data-s="quarters" data-u="uQuarters">8<small>quarters</small></b><span data-i="n6">in a row recognized as top performer</span></div>
+      <div><b data-c="6000" data-s="+">6,000+</b><span data-i="n7">solar systems supported by a Support team of three</span></div>
+      <div><b data-c="3000" data-s="+">3,000+</b><span data-i="n8">installations managed as an analyst, six a day, Monday to Friday</span></div>
+      <div><b data-c="4" data-p="~" data-s="MW">~4<small>MW</small></b><span data-i="n9">interconnected to the grid as Interconnection Manager</span></div>
     </div>
   </div>
 </section>
 
 <section id="path">
   <div class="w">
-    <h2>Four promotions in five years. <span class="mu">Then I started building.</span></h2>
+    <h2 data-ih="pathH">Four promotions in five years. <span class="mu">Then I started building.</span></h2>
     <div class="climb" id="climb"></div>
-    <div class="climb-note"><span>Bright, 2021 – 2026 · Niko Energy, 2026 – today</span><span>B.A. Strategic &amp; Innovation Marketing, Summa Cum Laude, 2018</span></div>
+    <div class="climb-note"><span data-i="pathNote">Bright, 2021 – 2026 · Niko Energy, 2026 – today</span><span>B.A. Strategic &amp; Innovation Marketing, Summa Cum Laude, 2018</span></div>
   </div>
 </section>
 
 <section id="toolkit" class="pn">
   <div class="w">
-    <h2>The toolkit.</h2>
-    <p class="intro">Not a wall of logos. What each tool does in the systems above.</p>
+    <h2 data-i="kitH">The toolkit.</h2>
+    <p class="intro" data-i="kitI">Not a wall of logos. What each tool does in the systems above.</p>
     <div class="kit" id="kit"></div>
   </div>
 </section>
 
 <section id="contact" class="end">
   <div class="w ec">
-    <figure class="ph" id="ph"><img src="luisen-portrait.jpg" alt="Portrait of Luisen Moro" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+    <figure class="ph" id="ph"><img src="luisen-portrait.jpg" alt="Portrait of Luisen Moro" data-ia="alt:photoAlt" width="1000" height="1250" loading="lazy" decoding="async"></figure>
     <div>
-      <p class="lbl">Open to new roles · Available now</p>
-      <h2>You have the data. I'll build the system.</h2>
+      <p class="lbl" data-i="open">Open to new roles · Available now</p>
+      <h2 data-i="endH">You have the data. I'll build the system.</h2>
       <p class="who">Luisen Moro<span>Business Operations Manager</span></p>
-      <p class="intro">Business Operations, Revenue Operations or Customer Success Operations. Solar and cleantech first, and any company ready to scale on systems that run themselves.</p>
+      <p class="intro" data-i="endI">Business Operations, Revenue Operations or Customer Success Operations. Solar and cleantech first, and any company ready to scale on systems that run themselves.</p>
       <div class="cta">
-        <a class="btn" href="mailto:luisenmoro@gmail.com">Email me</a>
+        <a class="btn" href="mailto:luisenmoro@gmail.com" data-i="emailBtn">Email me</a>
         <a class="btn o" href="https://wa.me/525583720407" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn o" href="https://www.linkedin.com/in/luisenmoro" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <div class="cards">
-        <div><small>Email</small><b>luisenmoro@gmail.com</b></div>
+        <div><small data-i="cEmail">Email</small><b>luisenmoro@gmail.com</b></div>
         <div><small>WhatsApp</small><b>+52 55 8372 0407</b></div>
-        <div><small>Based in</small><b>Mexico City · Remote ready</b></div>
+        <div><small data-i="cBased">Based in</small><b data-i="cBasedV">Mexico City · Remote ready</b></div>
       </div>
-      <button type="button" class="cp" id="copy">Copy email ›</button>
+      <button type="button" class="cp" id="copy" data-i="copyBtn">Copy email ›</button>
       <p class="copied" id="copied" aria-live="polite"></p>
     </div>
   </div>
 </section>
-<footer><div class="w"><span>Luisen Moro Velasco</span><span>Spanish native · English C2 · Dutch A2</span></div></footer>
+<footer><div class="w"><span>Luisen Moro Velasco</span><span data-i="foot">Spanish native · English C2 · Dutch A2</span></div></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* translations: every visible text, per language. Edit here. Tool names, official titles and metrics stay the same in all three. */
+const I18N={
+ "en": {
+  "title": "Luisen Moro Portfolio",
+  "navAria": "Sections",
+  "langAria": "Language",
+  "nStory": "Story",
+  "nRange": "Range",
+  "nMethod": "Method",
+  "nSystems": "Systems",
+  "nPath": "Path",
+  "nToolkit": "Toolkit",
+  "nContact": "Contact",
+  "tag": "Operations, engineered.",
+  "sub": "I read the data, design the strategy and build the system that delivers it. Usually in the same week.",
+  "cta1": "See the systems",
+  "cta2": "Get in touch ›",
+  "figAria": "Diagram: data from HubSpot, Zendesk, Freshdesk and field messages flows through the systems I build with n8n, NocoDB and Claude, into SLA alerts, dashboards, smart routing and AI assistants.",
+  "cap": "How I work: scattered data in, one operating system out.",
+  "s1h": "Six installations a day. Zero room for error.",
+  "s1p": "I started as an Installation Analyst at a solar installer, owning every project from contract to switch-on. When something broke, I fixed it in real time. Not tomorrow. Now.",
+  "s1pay": "Happy clients. Green OKRs. Confident investors.",
+  "s2h": "Then I asked a better question.",
+  "s2p": "Four promotions later, through Customer Success, Support and utility interconnection, one thing kept bothering me: why does this keep happening?",
+  "s3h": "Today, I answer it.",
+  "s3p": "As a Business Operations Manager, I find the root in the data, design the plan, and build the system that fixes it. With AI, I move at the speed of a whole team.",
+  "caseLbl": "A real example",
+  "caseH": "6,600 messages. One enterprise client. Everyone blaming someone else.",
+  "segAria": "Show state",
+  "bBefore": "Before",
+  "bAfter": "After 21 days",
+  "chaosAria": "Dots represent field messages. Before, they are scattered and 69% are gold, meaning frictions caused by us. After, they are sorted into columns by root cause and only 33% are gold.",
+  "d1": "Field messages",
+  "d2": "Frictions caused by us",
+  "d3": "Root causes",
+  "d4": "Time",
+  "groups": [
+   "Ours",
+   "Contractor",
+   "Client site",
+   "Utility",
+   "Logistics"
+  ],
+  "copy": {
+   "before": [
+    [
+     "6,600+",
+     "scattered across chats, no structure"
+    ],
+    [
+     "69%",
+     "nobody could prove which were ours"
+    ],
+    [
+     "Unknown",
+     "every team pointed at another"
+    ],
+    [
+     "Day 0",
+     "a key enterprise account at risk"
+    ]
+   ],
+   "after": [
+    [
+     "6,600+",
+     "every message sorted by root cause"
+    ],
+    [
+     "33%",
+     "down from 69%, a 52% cut"
+    ],
+    [
+     "Fixed",
+     "our root causes, one by one"
+    ],
+    [
+     "Day 21",
+     "with proof of what was ours"
+    ]
+   ]
+  },
+  "rangeH": "One profile. Ten disciplines.",
+  "rangeI": "Most operations people come from one side of the business. I have worked across all of them, and each one left a result.",
+  "rangeAria": "Disciplines",
+  "range": [
+   {
+    "t": "Solar energy",
+    "n": "5+ years",
+    "u": "Residential, commercial, medium voltage, multisite and enterprise",
+    "d": "Owned every large-demand medium-voltage project in Mexico as an analyst."
+   },
+   {
+    "t": "Interconnection",
+    "n": "~4 MW",
+    "u": "Interconnected with CFE across residential and industrial installations",
+    "d": "Led the interconnection process, coordinating project managers, QA and the utility."
+   },
+   {
+    "t": "Customer Success",
+    "n": "Post-install",
+    "u": "Retention, promoters and system upgrades",
+    "d": "Managed the support stage after installation and coached analysts on cancellations and upgrade proposals."
+   },
+   {
+    "t": "Customer Support",
+    "n": ">90% CSAT",
+    "u": "Held while supporting 6,000+ solar systems with a team of three",
+    "d": "Set the standards: 30-minute response on priority channels, 4-hour acknowledgment, 12-hour first response."
+   },
+   {
+    "t": "Business Operations",
+    "n": "11 → 53",
+    "u": "Installations per month the OKRs were built for",
+    "d": "Company-wide OKRs with real baselines, an owner per area and SLA results fed from HubSpot."
+   },
+   {
+    "t": "Strategic marketing",
+    "n": "Summa Cum Laude",
+    "u": "B.A. Strategic & Innovation Marketing, 2018",
+    "d": "Where the habit started: understand the customer first, then design around them."
+   },
+   {
+    "t": "Data analysis",
+    "n": "6,600+",
+    "u": "Field messages analyzed to find root causes",
+    "d": "SQL, APIs and spreadsheets: from raw data to a decision in days."
+   },
+   {
+    "t": "Systems design",
+    "n": "13 SLAs",
+    "u": "Live in under 10 days",
+    "d": "Ticketing, command centers and dashboards that teams run on every day."
+   },
+   {
+    "t": "Automation",
+    "n": "100% → 0%",
+    "u": "Misrouted tickets and alerts",
+    "d": "Rebuilt routing around roles in n8n, NocoDB and Chatwoot within 20 hours."
+   },
+   {
+    "t": "Code & AI",
+    "n": "5 assistants",
+    "u": "Each held to a 90% evaluation bar",
+    "d": "Built with Claude, Claude Code, GitHub and Warp."
+   }
+  ],
+  "methH": "Think. Plan. Build. Amplify.",
+  "methI": "Strategy and execution usually sit with different people. I do both, with AI as a working partner at every step.",
+  "meth": [
+   {
+    "i": "Step 1",
+    "h": "Analyze",
+    "p": "Go to the raw data first and find the root cause, not the loudest symptom.",
+    "em": "Example: field friction",
+    "b": "6,600+",
+    "s": "messages classified by cause to prove which frictions were ours"
+   },
+   {
+    "i": "Step 2",
+    "h": "Strategize",
+    "p": "Turn findings into goals with real baselines and one owner each.",
+    "em": "Example: company OKRs",
+    "b": "11 → 53",
+    "s": "installations a month, with SLA key results fed live from HubSpot"
+   },
+   {
+    "i": "Step 3",
+    "h": "Build",
+    "p": "Ship the tool myself, connected through APIs and automation. Days, not quarters.",
+    "em": "Example: SLA ticketing",
+    "b": "<10 days",
+    "s": "from blank page to 13 live SLAs with Slack alerts"
+   },
+   {
+    "i": "Step 4",
+    "h": "Amplify with AI",
+    "p": "Claude and Claude Code to analyze, write and code faster, and assistants that spread expertise.",
+    "em": "Example: AI assistants",
+    "b": "5 × 90%",
+    "s": "assistants shipped, each held to a 90% evaluation bar"
+   }
+  ],
+  "sysH": "Problems in. Systems out.",
+  "sysI": "Nine things that were broken, what I built, how long it took and what it changed. Pick one.",
+  "sysAria": "Systems",
+  "ui": {
+   "before": "Before",
+   "built": "What I built",
+   "why": "Why it mattered.",
+   "next": "Next system ›",
+   "prev": "Previous system"
+  },
+  "sys": [
+   {
+    "t": "Field friction on a key enterprise account",
+    "nm": "Root cause analysis",
+    "k": "69% → 33%",
+    "before": "Installations kept going wrong on a key enterprise account and every team blamed another. 69% of frictions traced back to us.",
+    "after": "6,600+ field messages classified by cause. Our root causes fixed one by one.",
+    "m": [
+     [
+      "Before",
+      69,
+      "69%"
+     ],
+     [
+      "After",
+      33,
+      "33%"
+     ]
+    ],
+    "kp": [
+     [
+      "Time",
+      "21 days",
+      "from data to result"
+     ],
+     [
+      "Scale",
+      "6,600+",
+      "field messages"
+     ],
+     [
+      "Result",
+      "−52%",
+      "frictions caused by us"
+     ]
+    ],
+    "mat": "An enterprise relationship back on solid ground, with proof of what was ours to fix.",
+    "tools": [
+     "Field data",
+     "Data analysis",
+     "Excel"
+    ]
+   },
+   {
+    "t": "One view of 13 ticket queues",
+    "nm": "TicketDex dashboard",
+    "k": "92% overdue",
+    "before": "13 HubSpot pipelines and no single view of what was late. Priorities set by whoever shouted loudest.",
+    "after": "A dashboard on the HubSpot API with SLA, overdue and saturation metrics for every pipeline.",
+    "kp": [
+     [
+      "Scope",
+      "13",
+      "pipelines in one view"
+     ],
+     [
+      "Found",
+      "92%",
+      "Engineering tickets overdue"
+     ],
+     [
+      "Load",
+      "5.67x",
+      "Engineering saturation"
+     ]
+    ],
+    "mat": "The bottleneck finally had a number, so leadership could act on capacity instead of anecdotes.",
+    "tools": [
+     "HubSpot API",
+     "Dashboards"
+    ]
+   },
+   {
+    "t": "Tickets that reach the right person",
+    "nm": "Role-based routing",
+    "k": "100% → 0%",
+    "before": "Tickets and alerts were assigned to people, not roles. Every time someone changed seats, everything went to the wrong place.",
+    "after": "Routing rebuilt around roles across the automation, database and chat layers.",
+    "m": [
+     [
+      "Before",
+      100,
+      "100%"
+     ],
+     [
+      "After",
+      0,
+      "0%"
+     ]
+    ],
+    "kp": [
+     [
+      "Budget",
+      "20 hours",
+      "to rebuild"
+     ],
+     [
+      "Misrouted",
+      "0%",
+      "down from 100%"
+     ],
+     [
+      "Layers",
+      "3",
+      "n8n, NocoDB, Chatwoot"
+     ]
+    ],
+    "mat": "No customer request lost in a former teammate's inbox.",
+    "tools": [
+     "n8n",
+     "NocoDB",
+     "Chatwoot"
+    ]
+   },
+   {
+    "t": "SLAs measured for the first time",
+    "nm": "SLA ticketing system",
+    "k": "<10 days",
+    "before": "SLAs existed on paper for the training academy. Nobody had ever measured them.",
+    "after": "A ticketing system with 13 SLAs, automatic deadlines, Kanban board, overdue detection and Slack alerts.",
+    "m": [
+     [
+      "Target",
+      80,
+      "80%"
+     ],
+     [
+      "Measured",
+      70,
+      "60–80%"
+     ]
+    ],
+    "kp": [
+     [
+      "Build time",
+      "<10 days",
+      "idea to live"
+     ],
+     [
+      "SLAs",
+      "13",
+      "with automatic deadlines"
+     ],
+     [
+      "Compliance",
+      "60–80%",
+      "vs. an 80% target"
+     ]
+    ],
+    "mat": "A real baseline: the team knows exactly how far it is from its promise.",
+    "tools": [
+     "NocoDB",
+     "Slack"
+    ]
+   },
+   {
+    "t": "Follow-up that does not depend on memory",
+    "nm": "Operations command center",
+    "k": "5 → 1",
+    "before": "Collections, O&M, upsells, installations and retention were followed up from memory.",
+    "after": "One command center with automatic overdue and at-risk alerts, linked to Chatwoot and HubSpot.",
+    "kp": [
+     [
+      "Workflows",
+      "5 → 1",
+      "in a single hub"
+     ],
+     [
+      "Alerts",
+      "Automatic",
+      "overdue and at-risk"
+     ],
+     [
+      "Replicated",
+      "Academy",
+      "same model, second team"
+     ]
+    ],
+    "mat": "Nothing slips because someone forgot. And the model was good enough to copy.",
+    "tools": [
+     "NocoDB",
+     "Chatwoot",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "A growth plan grounded in data",
+    "nm": "Company-wide OKRs",
+    "k": "11 → 53 / mo",
+    "before": "The company had to grow installations about fivefold, without baselines or clear owners.",
+    "after": "OKRs for every area with real baselines, an owner each, and SLA key results fed automatically from HubSpot.",
+    "m": [
+     [
+      "Today",
+      18,
+      "11 / mo"
+     ],
+     [
+      "Target",
+      88,
+      "53 / mo"
+     ]
+    ],
+    "kp": [
+     [
+      "Pace",
+      "11 → 53",
+      "installations a month"
+     ],
+     [
+      "Goal",
+      "160",
+      "installations"
+     ],
+     [
+      "Data",
+      "Live",
+      "SLA results from HubSpot"
+     ]
+    ],
+    "mat": "Every team knows its number, who owns it, and sees it update without a spreadsheet.",
+    "tools": [
+     "HubSpot",
+     "Google Workspace"
+    ]
+   },
+   {
+    "t": "Contractors ranked by evidence",
+    "nm": "EPC vendor maturity model",
+    "k": "10+ EPCs",
+    "before": "Installation contractors were judged by feel.",
+    "after": "A two-axis model scoring evidence discipline and field friction for every contractor.",
+    "kp": [
+     [
+      "Scope",
+      "10+",
+      "installation contractors"
+     ],
+     [
+      "Riskiest",
+      "6.7",
+      "friction signals per site"
+     ],
+     [
+      "Evidence",
+      "41%",
+      "visual evidence, flagged"
+     ]
+    ],
+    "mat": "Follow-up effort goes where the risk actually is.",
+    "tools": [
+     "Field data",
+     "Excel"
+    ]
+   },
+   {
+    "t": "Procedures that update themselves",
+    "nm": "SOP portal",
+    "k": "1,291 tickets",
+    "before": "Procedures lived in people's heads and scattered documents.",
+    "after": "Every stage, type and property documented, then a portal that reads procedures from Google Drive and updates itself.",
+    "kp": [
+     [
+      "Documented",
+      "1,291",
+      "tickets"
+     ],
+     [
+      "Pipelines",
+      "13",
+      "mapped end to end"
+     ],
+     [
+      "Docs",
+      "21",
+      "quoting documents integrated"
+     ]
+    ],
+    "mat": "New people learn the process from one place that is never out of date.",
+    "tools": [
+     "Lovable",
+     "Google Drive",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "Expertise on demand",
+    "nm": "Five AI assistants",
+    "k": "90% bar",
+    "before": "Expert knowledge, from CFE interconnection to customer negotiation, sat with a few people.",
+    "after": "Five assistants: customer negotiation, internal communication, executive writing, CFE interconnection and installer training.",
+    "kp": [
+     [
+      "Assistants",
+      "5",
+      "built and evaluated"
+     ],
+     [
+      "Quality",
+      "90%",
+      "minimum evaluation score"
+     ],
+     [
+      "Reach",
+      "Installers",
+      "to executives"
+     ]
+    ],
+    "mat": "Know-how that used to need a specific person is now available to anyone, at a tested standard.",
+    "tools": [
+     "Claude",
+     "Prompt engineering"
+    ]
+   }
+  ],
+  "numH": "If you remember nine numbers.",
+  "numI": "The short version of everything above.",
+  "uDays": "days",
+  "uQuarters": "quarters",
+  "n1": "frictions caused by us on a key enterprise account, cut from 69% to 33% in 21 days",
+  "n2": "of misrouted tickets and alerts eliminated, rebuilt within a 20-hour budget",
+  "n3": "from idea to a live ticketing system with 13 SLAs",
+  "n4": "of open Engineering tickets exposed as overdue by a dashboard I built on the HubSpot API",
+  "n5": "CSAT sustained while leading Customer Support",
+  "n6": "in a row recognized as top performer",
+  "n7": "solar systems supported by a Support team of three",
+  "n8": "installations managed as an analyst, six a day, Monday to Friday",
+  "n9": "interconnected to the grid as Interconnection Manager",
+  "pathH": "Four promotions in five years. <span class=\"mu\">Then I started building.</span>",
+  "pathNote": "Bright, 2021 – 2026 · Niko Energy, 2026 – today",
+  "climb": [
+   "Six installations a day, 3,000+ in total",
+   "Top performer 8 quarters in a row; all medium-voltage projects in Mexico",
+   "Post-installation support, retention and upgrades",
+   "6,000+ systems supported with a team of three; ~4 MW interconnected",
+   "CSAT above 90%; hired and coached the team",
+   "The nine systems above, in ten months"
+  ],
+  "kitH": "The toolkit.",
+  "kitI": "Not a wall of logos. What each tool does in the systems above.",
+  "kit": [
+   "CRM and 13 ticket pipelines; API source for dashboards and OKRs",
+   "Ticketing, command centers and SLA tracking",
+   "Workflow automation and role-based routing",
+   "Customer conversations wired into alerts",
+   "Real-time SLA and at-risk alerts",
+   "Support operations, CSAT and feedback loops",
+   "App databases and deal-stage notifications",
+   "Internal apps, like the self-updating SOP portal",
+   "Analysis, coding and custom AI assistants",
+   "Version control and an AI terminal for shipping code",
+   "Part of the daily build stack",
+   "Analysis and modelling",
+   "Sprint priorities across 10+ people",
+   "Documentation and shared operations"
+  ],
+  "photoAlt": "Portrait of Luisen Moro",
+  "open": "Open to new roles · Available now",
+  "endH": "You have the data. I'll build the system.",
+  "endI": "Business Operations, Revenue Operations or Customer Success Operations. Solar and cleantech first, and any company ready to scale on systems that run themselves.",
+  "emailBtn": "Email me",
+  "cEmail": "Email",
+  "cBased": "Based in",
+  "cBasedV": "Mexico City · Remote ready",
+  "copyBtn": "Copy email ›",
+  "copied": "Email copied.",
+  "foot": "Spanish native · English C2 · Dutch A2",
+  "dg": {
+   "Lh": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Field messages"
+   ],
+   "Rh": [
+    "SLA alerts",
+    "Dashboards",
+    "Smart routing",
+    "AI assistants"
+   ],
+   "short": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Field",
+    "Alerts",
+    "KPIs",
+    "Routing",
+    "AI"
+   ],
+   "dataIn": "Data in",
+   "outcomes": "Outcomes",
+   "hub": "Systems I build",
+   "hub2": "APIs · automations · AI"
+  }
+ },
+ "es": {
+  "title": "Luisen Moro · Portafolio",
+  "navAria": "Secciones",
+  "langAria": "Idioma",
+  "nStory": "Historia",
+  "nRange": "Alcance",
+  "nMethod": "Método",
+  "nSystems": "Sistemas",
+  "nPath": "Trayectoria",
+  "nToolkit": "Herramientas",
+  "nContact": "Contacto",
+  "tag": "Operaciones, por diseño.",
+  "sub": "Leo los datos, diseño la estrategia y construyo el sistema que la hace realidad. Casi siempre, en la misma semana.",
+  "cta1": "Ver los sistemas",
+  "cta2": "Hablemos ›",
+  "figAria": "Diagrama: los datos de HubSpot, Zendesk, Freshdesk y los mensajes de campo pasan por los sistemas que construyo con n8n, NocoDB y Claude, y se convierten en alertas de SLA, tableros, ruteo inteligente y asistentes de IA.",
+  "cap": "Así trabajo: entran datos dispersos, sale un solo sistema.",
+  "s1h": "Seis instalaciones al día. Cero margen de error.",
+  "s1p": "Empecé como Installation Analyst en una instaladora solar, a cargo de cada proyecto desde la firma hasta el encendido. Si algo fallaba, lo resolvía en el momento. No mañana. Ya.",
+  "s1pay": "Clientes felices. OKRs en verde. Inversionistas tranquilos.",
+  "s2h": "Luego me hice una mejor pregunta.",
+  "s2p": "Cuatro ascensos después, entre Customer Success, Soporte e interconexión con CFE, había algo que no me dejaba en paz: ¿por qué esto sigue pasando?",
+  "s3h": "Hoy, la respondo.",
+  "s3p": "Como Business Operations Manager, encuentro la causa raíz en los datos, diseño el plan y construyo el sistema que lo resuelve. Con IA, trabajo a la velocidad de un equipo completo.",
+  "caseLbl": "Un caso real",
+  "caseH": "6,600 mensajes. Un cliente enterprise. Todos culpando a alguien más.",
+  "segAria": "Mostrar estado",
+  "bBefore": "Antes",
+  "bAfter": "21 días después",
+  "chaosAria": "Cada punto es un mensaje de campo. Antes están dispersos y el 69% son dorados: fricciones causadas por nosotros. Después quedan ordenados en columnas por causa raíz y solo el 33% son dorados.",
+  "d1": "Mensajes de campo",
+  "d2": "Fricciones causadas por nosotros",
+  "d3": "Causas raíz",
+  "d4": "Tiempo",
+  "groups": [
+   "Nuestras",
+   "Contratista",
+   "Sitio del cliente",
+   "CFE",
+   "Logística"
+  ],
+  "copy": {
+   "before": [
+    [
+     "6,600+",
+     "regados en chats, sin estructura"
+    ],
+    [
+     "69%",
+     "nadie podía probar cuáles eran nuestras"
+    ],
+    [
+     "Sin saber",
+     "cada equipo señalaba a otro"
+    ],
+    [
+     "Día 0",
+     "una cuenta enterprise clave en riesgo"
+    ]
+   ],
+   "after": [
+    [
+     "6,600+",
+     "cada mensaje clasificado por causa raíz"
+    ],
+    [
+     "33%",
+     "antes 69%: un recorte del 52%"
+    ],
+    [
+     "Resueltas",
+     "nuestras causas raíz, una por una"
+    ],
+    [
+     "Día 21",
+     "con pruebas de qué nos tocaba"
+    ]
+   ]
+  },
+  "rangeH": "Un perfil. Diez disciplinas.",
+  "rangeI": "Casi toda la gente de operaciones viene de un solo lado del negocio. Yo he estado en todos, y en cada uno dejé un resultado.",
+  "rangeAria": "Disciplinas",
+  "range": [
+   {
+    "t": "Energía solar",
+    "n": "5+ años",
+    "u": "Residencial, comercial, media tensión, multisitio y enterprise",
+    "d": "Como analista, llevé todos los proyectos de gran demanda en media tensión del país."
+   },
+   {
+    "t": "Interconexión",
+    "n": "~4 MW",
+    "u": "Interconectados con CFE en instalaciones residenciales e industriales",
+    "d": "Dirigí el proceso de interconexión: project managers, QA y CFE, coordinados en un solo flujo."
+   },
+   {
+    "t": "Customer Success",
+    "n": "Postventa",
+    "u": "Retención, promotores y mejoras de sistema",
+    "d": "Llevé la etapa posterior a la instalación y entrené a los analistas en cancelaciones y propuestas de mejora."
+   },
+   {
+    "t": "Customer Support",
+    "n": ">90% CSAT",
+    "u": "Sostenido mientras dábamos soporte a 6,000+ sistemas solares con un equipo de tres",
+    "d": "Puse los estándares: respuesta en 30 minutos en canales prioritarios, acuse en 4 horas y primera respuesta en 12."
+   },
+   {
+    "t": "Business Operations",
+    "n": "11 → 53",
+    "u": "Instalaciones al mes: la meta para la que se diseñaron los OKRs",
+    "d": "OKRs para toda la empresa, con líneas base reales, un responsable por área y resultados de SLA que llegan desde HubSpot."
+   },
+   {
+    "t": "Marketing estratégico",
+    "n": "Summa Cum Laude",
+    "u": "B.A. Strategic & Innovation Marketing, 2018",
+    "d": "Ahí nació la costumbre: primero entender al cliente, después diseñar a su alrededor."
+   },
+   {
+    "t": "Análisis de datos",
+    "n": "6,600+",
+    "u": "Mensajes de campo analizados para encontrar la causa raíz",
+    "d": "SQL, APIs y hojas de cálculo: del dato crudo a una decisión en días."
+   },
+   {
+    "t": "Diseño de sistemas",
+    "n": "13 SLAs",
+    "u": "En producción en menos de 10 días",
+    "d": "Ticketing, centros de control y tableros con los que los equipos trabajan todos los días."
+   },
+   {
+    "t": "Automatización",
+    "n": "100% → 0%",
+    "u": "Tickets y alertas mal asignados",
+    "d": "Rehice el ruteo por roles en n8n, NocoDB y Chatwoot en 20 horas."
+   },
+   {
+    "t": "Código e IA",
+    "n": "5 asistentes",
+    "u": "Cada uno aprobado con un mínimo de 90% en evaluación",
+    "d": "Hechos con Claude, Claude Code, GitHub y Warp."
+   }
+  ],
+  "methH": "Pensar. Planear. Construir. Multiplicar.",
+  "methI": "La estrategia y la ejecución casi siempre están en manos distintas. Yo hago las dos, con la IA como compañera de trabajo en cada paso.",
+  "meth": [
+   {
+    "i": "Paso 1",
+    "h": "Analizar",
+    "p": "Ir primero al dato crudo y encontrar la causa raíz, no el síntoma más ruidoso.",
+    "em": "Ejemplo: fricción en campo",
+    "b": "6,600+",
+    "s": "mensajes clasificados por causa para probar qué fricciones eran nuestras"
+   },
+   {
+    "i": "Paso 2",
+    "h": "Planear",
+    "p": "Convertir hallazgos en metas con líneas base reales y un solo responsable.",
+    "em": "Ejemplo: OKRs de la empresa",
+    "b": "11 → 53",
+    "s": "instalaciones al mes, con resultados clave de SLA en vivo desde HubSpot"
+   },
+   {
+    "i": "Paso 3",
+    "h": "Construir",
+    "p": "Construir la herramienta yo misma, conectada con APIs y automatización. Días, no trimestres.",
+    "em": "Ejemplo: tickets con SLA",
+    "b": "<10 días",
+    "s": "de la hoja en blanco a 13 SLAs en vivo con alertas en Slack"
+   },
+   {
+    "i": "Paso 4",
+    "h": "Multiplicar con IA",
+    "p": "Claude y Claude Code para analizar, escribir y programar más rápido, y asistentes que ponen el conocimiento experto al alcance de todos.",
+    "em": "Ejemplo: asistentes de IA",
+    "b": "5 × 90%",
+    "s": "asistentes en producción, cada uno con un mínimo de 90% en evaluación"
+   }
+  ],
+  "sysH": "Entra el problema. Sale el sistema.",
+  "sysI": "Nueve cosas que estaban rotas: qué construí, cuánto tardé y qué cambió. Elige una.",
+  "sysAria": "Sistemas",
+  "ui": {
+   "before": "Antes",
+   "built": "Lo que construí",
+   "why": "Por qué importó.",
+   "next": "Siguiente sistema ›",
+   "prev": "Sistema anterior"
+  },
+  "sys": [
+   {
+    "t": "Fricción en campo con una cuenta enterprise clave",
+    "nm": "Análisis de causa raíz",
+    "k": "69% → 33%",
+    "before": "Las instalaciones seguían saliendo mal en una cuenta enterprise clave y cada equipo culpaba a otro. El 69% de las fricciones venía de nosotros.",
+    "after": "6,600+ mensajes de campo clasificados por causa. Nuestras causas raíz, corregidas una por una.",
+    "m": [
+     [
+      "Antes",
+      69,
+      "69%"
+     ],
+     [
+      "Después",
+      33,
+      "33%"
+     ]
+    ],
+    "kp": [
+     [
+      "Tiempo",
+      "21 días",
+      "del dato al resultado"
+     ],
+     [
+      "Escala",
+      "6,600+",
+      "mensajes de campo"
+     ],
+     [
+      "Resultado",
+      "−52%",
+      "fricciones causadas por nosotros"
+     ]
+    ],
+    "mat": "Una relación enterprise otra vez en terreno firme, con pruebas de qué nos tocaba corregir.",
+    "tools": [
+     "Datos de campo",
+     "Análisis de datos",
+     "Excel"
+    ]
+   },
+   {
+    "t": "Una sola vista para 13 colas de tickets",
+    "nm": "Tablero TicketDex",
+    "k": "92% vencidos",
+    "before": "13 pipelines en HubSpot y ninguna vista única de lo que iba tarde. La prioridad la ponía quien gritaba más fuerte.",
+    "after": "Un tablero sobre la API de HubSpot con métricas de SLA, vencimientos y saturación para cada pipeline.",
+    "kp": [
+     [
+      "Alcance",
+      "13",
+      "pipelines en una sola vista"
+     ],
+     [
+      "Hallazgo",
+      "92%",
+      "de tickets de Ingeniería vencidos"
+     ],
+     [
+      "Carga",
+      "5.67x",
+      "saturación de Ingeniería"
+     ]
+    ],
+    "mat": "El cuello de botella por fin tuvo un número, y la dirección pudo decidir por capacidad, no por anécdotas.",
+    "tools": [
+     "HubSpot API",
+     "Tableros"
+    ]
+   },
+   {
+    "t": "Tickets que llegan a la persona correcta",
+    "nm": "Ruteo por roles",
+    "k": "100% → 0%",
+    "before": "Tickets y alertas se asignaban a personas, no a roles. Cada vez que alguien cambiaba de puesto, todo llegaba al lugar equivocado.",
+    "after": "El ruteo, reconstruido por roles en las capas de automatización, base de datos y chat.",
+    "m": [
+     [
+      "Antes",
+      100,
+      "100%"
+     ],
+     [
+      "Después",
+      0,
+      "0%"
+     ]
+    ],
+    "kp": [
+     [
+      "Presupuesto",
+      "20 horas",
+      "para rehacerlo"
+     ],
+     [
+      "Mal asignados",
+      "0%",
+      "antes 100%"
+     ],
+     [
+      "Capas",
+      "3",
+      "n8n, NocoDB, Chatwoot"
+     ]
+    ],
+    "mat": "Ninguna solicitud de cliente perdida en la bandeja de alguien que ya no está.",
+    "tools": [
+     "n8n",
+     "NocoDB",
+     "Chatwoot"
+    ]
+   },
+   {
+    "t": "SLAs medidos por primera vez",
+    "nm": "Sistema de tickets con SLA",
+    "k": "<10 días",
+    "before": "En la academia de capacitación, los SLAs existían en papel. Nadie los había medido nunca.",
+    "after": "Un sistema de tickets con 13 SLAs, fechas límite automáticas, tablero Kanban, detección de vencidos y alertas en Slack.",
+    "m": [
+     [
+      "Meta",
+      80,
+      "80%"
+     ],
+     [
+      "Real",
+      70,
+      "60–80%"
+     ]
+    ],
+    "kp": [
+     [
+      "Construcción",
+      "<10 días",
+      "de la idea a producción"
+     ],
+     [
+      "SLAs",
+      "13",
+      "con fechas límite automáticas"
+     ],
+     [
+      "Cumplimiento",
+      "60–80%",
+      "contra una meta de 80%"
+     ]
+    ],
+    "mat": "Una línea base real: el equipo sabe exactamente qué tan lejos está de su promesa.",
+    "tools": [
+     "NocoDB",
+     "Slack"
+    ]
+   },
+   {
+    "t": "Un seguimiento que no depende de la memoria",
+    "nm": "Centro de control operativo",
+    "k": "5 → 1",
+    "before": "Cobranza, O&M, ventas adicionales, instalaciones y retención se seguían de memoria.",
+    "after": "Un solo centro de control con alertas automáticas de vencidos y en riesgo, conectado a Chatwoot y HubSpot.",
+    "kp": [
+     [
+      "Flujos",
+      "5 → 1",
+      "en un solo lugar"
+     ],
+     [
+      "Alertas",
+      "Automáticas",
+      "vencidos y en riesgo"
+     ],
+     [
+      "Replicado",
+      "Academia",
+      "mismo modelo, segundo equipo"
+     ]
+    ],
+    "mat": "Nada se cae porque a alguien se le olvidó. Y el modelo funcionó tan bien que se replicó.",
+    "tools": [
+     "NocoDB",
+     "Chatwoot",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "Un plan de crecimiento con datos",
+    "nm": "OKRs de toda la empresa",
+    "k": "11 → 53 / mes",
+    "before": "La empresa tenía que multiplicar por cinco sus instalaciones, sin líneas base ni responsables claros.",
+    "after": "OKRs para cada área, con líneas base reales, un responsable cada uno y resultados clave de SLA que llegan solos desde HubSpot.",
+    "m": [
+     [
+      "Hoy",
+      18,
+      "11 / mes"
+     ],
+     [
+      "Meta",
+      88,
+      "53 / mes"
+     ]
+    ],
+    "kp": [
+     [
+      "Ritmo",
+      "11 → 53",
+      "instalaciones al mes"
+     ],
+     [
+      "Meta",
+      "160",
+      "instalaciones"
+     ],
+     [
+      "Datos",
+      "En vivo",
+      "resultados de SLA desde HubSpot"
+     ]
+    ],
+    "mat": "Cada equipo conoce su número y a su responsable, y lo ve moverse sin abrir una sola hoja de cálculo.",
+    "tools": [
+     "HubSpot",
+     "Google Workspace"
+    ]
+   },
+   {
+    "t": "Contratistas evaluados con evidencia",
+    "nm": "Modelo de madurez de EPCs",
+    "k": "10+ EPCs",
+    "before": "A los contratistas de instalación se les evaluaba al tanteo.",
+    "after": "Un modelo de dos ejes que califica a cada contratista por su disciplina de evidencia y su fricción en campo.",
+    "kp": [
+     [
+      "Alcance",
+      "10+",
+      "contratistas de instalación"
+     ],
+     [
+      "Más riesgoso",
+      "6.7",
+      "señales de fricción por sitio"
+     ],
+     [
+      "Evidencia",
+      "41%",
+      "evidencia visual, señalada"
+     ]
+    ],
+    "mat": "El seguimiento se enfoca donde de verdad está el riesgo.",
+    "tools": [
+     "Datos de campo",
+     "Excel"
+    ]
+   },
+   {
+    "t": "Procedimientos que se actualizan solos",
+    "nm": "Portal de SOPs",
+    "k": "1,291 tickets",
+    "before": "Los procedimientos vivían en la cabeza de la gente y en documentos sueltos.",
+    "after": "Cada etapa, tipo y propiedad, documentados. Después, un portal que lee los procedimientos desde Google Drive y se actualiza solo.",
+    "kp": [
+     [
+      "Documentados",
+      "1,291",
+      "tickets"
+     ],
+     [
+      "Pipelines",
+      "13",
+      "mapeados de punta a punta"
+     ],
+     [
+      "Documentos",
+      "21",
+      "de cotización integrados"
+     ]
+    ],
+    "mat": "Quien llega aprende el proceso en un solo lugar, siempre al día.",
+    "tools": [
+     "Lovable",
+     "Google Drive",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "Conocimiento experto a la mano",
+    "nm": "Cinco asistentes de IA",
+    "k": "mínimo 90%",
+    "before": "El conocimiento experto, de la interconexión con CFE a la negociación con clientes, estaba en manos de unas cuantas personas.",
+    "after": "Cinco asistentes: negociación con clientes, comunicación interna, redacción ejecutiva, interconexión con CFE y capacitación de instaladores.",
+    "kp": [
+     [
+      "Asistentes",
+      "5",
+      "construidos y evaluados"
+     ],
+     [
+      "Calidad",
+      "90%",
+      "calificación mínima"
+     ],
+     [
+      "Alcance",
+      "Instaladores",
+      "hasta directivos"
+     ]
+    ],
+    "mat": "Lo que antes dependía de una persona específica ahora está al alcance de cualquiera, con un estándar probado.",
+    "tools": [
+     "Claude",
+     "Prompt engineering"
+    ]
+   }
+  ],
+  "numH": "Si recuerdas nueve números.",
+  "numI": "La versión corta de todo lo anterior.",
+  "uDays": "días",
+  "uQuarters": "trimestres",
+  "n1": "fricciones causadas por nosotros en una cuenta enterprise clave: de 69% a 33% en 21 días",
+  "n2": "de los tickets y alertas mal asignados, eliminados con un presupuesto de 20 horas",
+  "n3": "de la idea a un sistema de tickets en producción con 13 SLAs",
+  "n4": "de los tickets abiertos de Ingeniería estaban vencidos; lo reveló un tablero que construí sobre la API de HubSpot",
+  "n5": "de CSAT sostenido al frente de Customer Support",
+  "n6": "seguidos reconocida como top performer",
+  "n7": "sistemas solares atendidos por un equipo de soporte de tres personas",
+  "n8": "instalaciones gestionadas como analista: seis al día, de lunes a viernes",
+  "n9": "interconectados a la red como Interconnection Manager",
+  "pathH": "Cuatro ascensos en cinco años. <span class=\"mu\">Luego empecé a construir.</span>",
+  "pathNote": "Bright, 2021 – 2026 · Niko Energy, 2026 – hoy",
+  "climb": [
+   "Seis instalaciones al día; 3,000+ en total",
+   "Top performer 8 trimestres seguidos; todos los proyectos de media tensión del país",
+   "Soporte postinstalación, retención y mejoras",
+   "6,000+ sistemas atendidos con un equipo de tres; ~4 MW interconectados",
+   "CSAT arriba de 90%; contraté y formé al equipo",
+   "Los nueve sistemas de arriba, en diez meses"
+  ],
+  "kitH": "Las herramientas.",
+  "kitI": "No es un muro de logos. Es lo que hace cada herramienta en los sistemas de arriba.",
+  "kit": [
+   "CRM y 13 pipelines de tickets; la API que alimenta tableros y OKRs",
+   "Ticketing, centros de control y seguimiento de SLAs",
+   "Automatización de flujos y ruteo por roles",
+   "Conversaciones con clientes conectadas a alertas",
+   "Alertas de SLA y de riesgo en tiempo real",
+   "Operación de soporte, CSAT y ciclos de retroalimentación",
+   "Bases de datos de apps y avisos por etapa de venta",
+   "Apps internas, como el portal de SOPs que se actualiza solo",
+   "Análisis, código y asistentes de IA a la medida",
+   "Control de versiones y una terminal con IA para publicar código",
+   "Parte de mi stack diario para construir",
+   "Análisis y modelado",
+   "Prioridades de sprint para 10+ personas",
+   "Documentación y operación compartida"
+  ],
+  "photoAlt": "Retrato de Luisen Moro",
+  "open": "Abierta a nuevos retos · Disponible ya",
+  "endH": "Tú tienes los datos. Yo construyo el sistema.",
+  "endI": "Business Operations, Revenue Operations o Customer Success Operations. Primero solar y cleantech, y después cualquier empresa lista para crecer con sistemas que funcionan solos.",
+  "emailBtn": "Escríbeme",
+  "cEmail": "Correo",
+  "cBased": "Ubicación",
+  "cBasedV": "Ciudad de México · Lista para remoto",
+  "copyBtn": "Copiar correo ›",
+  "copied": "Correo copiado.",
+  "foot": "Español nativo · Inglés C2 · Neerlandés A2",
+  "dg": {
+   "Lh": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Mensajes de campo"
+   ],
+   "Rh": [
+    "Alertas de SLA",
+    "Tableros",
+    "Ruteo inteligente",
+    "Asistentes de IA"
+   ],
+   "short": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Campo",
+    "Alertas",
+    "KPIs",
+    "Ruteo",
+    "IA"
+   ],
+   "dataIn": "Entran datos",
+   "outcomes": "Resultados",
+   "hub": "Sistemas que construyo",
+   "hub2": "APIs · automatizaciones · IA"
+  }
+ },
+ "nl": {
+  "title": "Luisen Moro · Portfolio",
+  "navAria": "Secties",
+  "langAria": "Taal",
+  "nStory": "Verhaal",
+  "nRange": "Breedte",
+  "nMethod": "Methode",
+  "nSystems": "Systemen",
+  "nPath": "Loopbaan",
+  "nToolkit": "Toolkit",
+  "nContact": "Contact",
+  "tag": "Operations, doordacht gebouwd.",
+  "sub": "Ik lees de data, bepaal de strategie en bouw het systeem dat het waarmaakt. Meestal in dezelfde week.",
+  "cta1": "Bekijk de systemen",
+  "cta2": "Neem contact op ›",
+  "figAria": "Diagram: data uit HubSpot, Zendesk, Freshdesk en veldberichten stroomt door de systemen die ik bouw met n8n, NocoDB en Claude, en wordt SLA-meldingen, dashboards, slimme routing en AI-assistenten.",
+  "cap": "Zo werk ik: versnipperde data erin, één werkend systeem eruit.",
+  "s1h": "Zes installaties per dag. Geen ruimte voor fouten.",
+  "s1p": "Ik begon als Installation Analyst bij een zonne-installateur, verantwoordelijk voor elk project van contract tot inschakeling. Ging er iets mis, dan loste ik het meteen op. Niet morgen. Nu.",
+  "s1pay": "Tevreden klanten. Groene OKR’s. Investeerders met vertrouwen.",
+  "s2h": "Toen stelde ik een betere vraag.",
+  "s2p": "Vier promoties later, via Customer Success, Support en netaansluitingen, bleef één ding knagen: waarom gebeurt dit steeds weer?",
+  "s3h": "Nu geef ik het antwoord.",
+  "s3p": "Als Business Operations Manager vind ik de oorzaak in de data, maak ik het plan en bouw ik het systeem dat het oplost. Met AI werk ik in het tempo van een heel team.",
+  "caseLbl": "Een echt voorbeeld",
+  "caseH": "6,600 berichten. Eén enterprise-klant. Iedereen wees naar een ander.",
+  "segAria": "Toon status",
+  "bBefore": "Voor",
+  "bAfter": "Na 21 dagen",
+  "chaosAria": "Elke stip is een veldbericht. Eerst liggen ze verspreid en is 69% goud: frictie die bij ons lag. Daarna staan ze in kolommen per oorzaak en is nog maar 33% goud.",
+  "d1": "Veldberichten",
+  "d2": "Frictie door ons",
+  "d3": "Grondoorzaken",
+  "d4": "Tijd",
+  "groups": [
+   "Wij",
+   "Aannemer",
+   "Klantlocatie",
+   "Netbeheerder",
+   "Logistiek"
+  ],
+  "copy": {
+   "before": [
+    [
+     "6,600+",
+     "verspreid over chats, zonder structuur"
+    ],
+    [
+     "69%",
+     "niemand kon bewijzen welke van ons waren"
+    ],
+    [
+     "Onbekend",
+     "elk team wees naar een ander"
+    ],
+    [
+     "Dag 0",
+     "een belangrijke enterprise-klant op het spel"
+    ]
+   ],
+   "after": [
+    [
+     "6,600+",
+     "elk bericht ingedeeld naar oorzaak"
+    ],
+    [
+     "33%",
+     "was 69%: 52% minder"
+    ],
+    [
+     "Opgelost",
+     "onze oorzaken, één voor één"
+    ],
+    [
+     "Dag 21",
+     "met bewijs van wat bij ons lag"
+    ]
+   ]
+  },
+  "rangeH": "Eén profiel. Tien disciplines.",
+  "rangeI": "De meeste operations-mensen kennen één kant van het bedrijf. Ik heb ze allemaal gedaan, en overal resultaat neergezet.",
+  "rangeAria": "Disciplines",
+  "range": [
+   {
+    "t": "Zonne-energie",
+    "n": "5+ jaar",
+    "u": "Residentieel, commercieel, middenspanning, multisite en enterprise",
+    "d": "Als analist verantwoordelijk voor alle grootverbruikprojecten op middenspanning in Mexico."
+   },
+   {
+    "t": "Netaansluiting",
+    "n": "~4 MW",
+    "u": "Aangesloten via CFE, de Mexicaanse netbeheerder, voor woningen en industrie",
+    "d": "Leidde het aansluitproces en bracht projectmanagers, QA en de netbeheerder op één lijn."
+   },
+   {
+    "t": "Customer Success",
+    "n": "Na installatie",
+    "u": "Klantbehoud, promoters en systeemuitbreidingen",
+    "d": "Verantwoordelijk voor de fase na installatie; coachte analisten op opzeggingen en upgradevoorstellen."
+   },
+   {
+    "t": "Customer Support",
+    "n": ">90% CSAT",
+    "u": "Vastgehouden terwijl we met drie mensen 6,000+ zonnesystemen ondersteunden",
+    "d": "Zette de norm: binnen 30 minuten reageren op prioriteitskanalen, binnen 4 uur bevestigen, binnen 12 uur een eerste antwoord."
+   },
+   {
+    "t": "Business Operations",
+    "n": "11 → 53",
+    "u": "Installaties per maand: het doel achter de OKR’s",
+    "d": "Bedrijfsbrede OKR’s met echte nulmetingen, één eigenaar per afdeling en SLA-resultaten rechtstreeks uit HubSpot."
+   },
+   {
+    "t": "Strategische marketing",
+    "n": "Summa Cum Laude",
+    "u": "B.A. Strategic & Innovation Marketing, 2018",
+    "d": "Daar begon het: eerst de klant begrijpen, dan eromheen ontwerpen."
+   },
+   {
+    "t": "Data-analyse",
+    "n": "6,600+",
+    "u": "Veldberichten geanalyseerd om de echte oorzaak te vinden",
+    "d": "SQL, API’s en spreadsheets: van ruwe data naar een besluit in dagen."
+   },
+   {
+    "t": "Systeemontwerp",
+    "n": "13 SLA’s",
+    "u": "Live in minder dan 10 dagen",
+    "d": "Ticketing, command centers en dashboards waar teams elke dag op draaien."
+   },
+   {
+    "t": "Automatisering",
+    "n": "100% → 0%",
+    "u": "Verkeerd gerouteerde tickets en meldingen",
+    "d": "Routing opnieuw opgebouwd rond rollen in n8n, NocoDB en Chatwoot, binnen 20 uur."
+   },
+   {
+    "t": "Code & AI",
+    "n": "5 assistenten",
+    "u": "Elk getoetst aan een drempel van 90%",
+    "d": "Gebouwd met Claude, Claude Code, GitHub en Warp."
+   }
+  ],
+  "methH": "Denken. Plannen. Bouwen. Versterken.",
+  "methI": "Strategie en uitvoering liggen meestal bij verschillende mensen. Ik doe allebei, met AI als vaste sparringpartner bij elke stap.",
+  "meth": [
+   {
+    "i": "Stap 1",
+    "h": "Analyseren",
+    "p": "Eerst de ruwe data in, op zoek naar de echte oorzaak, niet het luidste symptoom.",
+    "em": "Voorbeeld: frictie in het veld",
+    "b": "6,600+",
+    "s": "berichten ingedeeld naar oorzaak, om te bewijzen welke frictie bij ons lag"
+   },
+   {
+    "i": "Stap 2",
+    "h": "Strategie",
+    "p": "Inzichten omzetten in doelen met echte nulmetingen en één eigenaar per doel.",
+    "em": "Voorbeeld: bedrijfs-OKR’s",
+    "b": "11 → 53",
+    "s": "installaties per maand, met SLA-resultaten live uit HubSpot"
+   },
+   {
+    "i": "Stap 3",
+    "h": "Bouwen",
+    "p": "De tool zelf bouwen, gekoppeld via API’s en automatisering. Dagen, geen kwartalen.",
+    "em": "Voorbeeld: SLA-ticketing",
+    "b": "<10 dagen",
+    "s": "van leeg vel naar 13 live SLA’s met Slack-meldingen"
+   },
+   {
+    "i": "Stap 4",
+    "h": "Versterken met AI",
+    "p": "Claude en Claude Code om sneller te analyseren, schrijven en programmeren, plus assistenten die expertise voor iedereen beschikbaar maken.",
+    "em": "Voorbeeld: AI-assistenten",
+    "b": "5 × 90%",
+    "s": "assistenten live, elk getoetst aan een drempel van 90%"
+   }
+  ],
+  "sysH": "Problemen erin. Systemen eruit.",
+  "sysI": "Negen dingen die kapot waren: wat ik bouwde, hoe lang het duurde en wat het veranderde. Kies er een.",
+  "sysAria": "Systemen",
+  "ui": {
+   "before": "Voorheen",
+   "built": "Wat ik bouwde",
+   "why": "Waarom het ertoe deed.",
+   "next": "Volgend systeem ›",
+   "prev": "Vorig systeem"
+  },
+  "sys": [
+   {
+    "t": "Frictie in het veld bij een belangrijke enterprise-klant",
+    "nm": "Oorzaakanalyse",
+    "k": "69% → 33%",
+    "before": "Installaties bij een belangrijke enterprise-klant bleven misgaan en elk team wees naar een ander. 69% van de frictie lag bij ons.",
+    "after": "6,600+ veldberichten ingedeeld naar oorzaak. Onze oorzaken één voor één opgelost.",
+    "m": [
+     [
+      "Voor",
+      69,
+      "69%"
+     ],
+     [
+      "Na",
+      33,
+      "33%"
+     ]
+    ],
+    "kp": [
+     [
+      "Tijd",
+      "21 dagen",
+      "van data naar resultaat"
+     ],
+     [
+      "Schaal",
+      "6,600+",
+      "veldberichten"
+     ],
+     [
+      "Resultaat",
+      "−52%",
+      "frictie door ons"
+     ]
+    ],
+    "mat": "Een enterprise-relatie weer op vaste grond, met bewijs van wat wij moesten oplossen.",
+    "tools": [
+     "Velddata",
+     "Data-analyse",
+     "Excel"
+    ]
+   },
+   {
+    "t": "Eén overzicht van 13 ticketwachtrijen",
+    "nm": "TicketDex-dashboard",
+    "k": "92% te laat",
+    "before": "13 HubSpot-pipelines en geen enkel overzicht van wat achterliep. Wie het hardst riep, kreeg voorrang.",
+    "after": "Een dashboard op de HubSpot-API met cijfers over SLA’s, achterstand en bezetting per pipeline.",
+    "kp": [
+     [
+      "Bereik",
+      "13",
+      "pipelines in één overzicht"
+     ],
+     [
+      "Gevonden",
+      "92%",
+      "Engineering-tickets te laat"
+     ],
+     [
+      "Belasting",
+      "5.67x",
+      "bezetting Engineering"
+     ]
+    ],
+    "mat": "Het knelpunt kreeg eindelijk een getal, zodat de directie op capaciteit kon sturen in plaats van op anekdotes.",
+    "tools": [
+     "HubSpot API",
+     "Dashboards"
+    ]
+   },
+   {
+    "t": "Tickets die bij de juiste persoon landen",
+    "nm": "Routing op basis van rollen",
+    "k": "100% → 0%",
+    "before": "Tickets en meldingen gingen naar personen, niet naar rollen. Bij elke functiewissel belandde alles op de verkeerde plek.",
+    "after": "Routing opnieuw opgebouwd rond rollen, in de automatiserings-, database- en chatlaag.",
+    "m": [
+     [
+      "Voor",
+      100,
+      "100%"
+     ],
+     [
+      "Na",
+      0,
+      "0%"
+     ]
+    ],
+    "kp": [
+     [
+      "Budget",
+      "20 uur",
+      "om het om te bouwen"
+     ],
+     [
+      "Verkeerd",
+      "0%",
+      "was 100%"
+     ],
+     [
+      "Lagen",
+      "3",
+      "n8n, NocoDB, Chatwoot"
+     ]
+    ],
+    "mat": "Geen klantvraag meer die verdwijnt in de inbox van een oud-collega.",
+    "tools": [
+     "n8n",
+     "NocoDB",
+     "Chatwoot"
+    ]
+   },
+   {
+    "t": "SLA’s voor het eerst gemeten",
+    "nm": "SLA-ticketsysteem",
+    "k": "<10 dagen",
+    "before": "Bij de trainingsacademie bestonden SLA’s alleen op papier. Niemand had ze ooit gemeten.",
+    "after": "Een ticketsysteem met 13 SLA’s, automatische deadlines, een Kanban-bord, achterstandsdetectie en Slack-meldingen.",
+    "m": [
+     [
+      "Doel",
+      80,
+      "80%"
+     ],
+     [
+      "Gemeten",
+      70,
+      "60–80%"
+     ]
+    ],
+    "kp": [
+     [
+      "Bouwtijd",
+      "<10 dagen",
+      "van idee tot live"
+     ],
+     [
+      "SLA’s",
+      "13",
+      "met automatische deadlines"
+     ],
+     [
+      "Naleving",
+      "60–80%",
+      "tegenover een doel van 80%"
+     ]
+    ],
+    "mat": "Een echte nulmeting: het team weet precies hoe ver het van zijn belofte af zit.",
+    "tools": [
+     "NocoDB",
+     "Slack"
+    ]
+   },
+   {
+    "t": "Opvolging die niet op geheugen leunt",
+    "nm": "Operations command center",
+    "k": "5 → 1",
+    "before": "Incasso, O&M, upsells, installaties en klantbehoud werden uit het hoofd opgevolgd.",
+    "after": "Eén command center met automatische meldingen bij achterstand en risico, gekoppeld aan Chatwoot en HubSpot.",
+    "kp": [
+     [
+      "Workflows",
+      "5 → 1",
+      "in één hub"
+     ],
+     [
+      "Meldingen",
+      "Automatisch",
+      "achterstand en risico"
+     ],
+     [
+      "Gekopieerd",
+      "Academie",
+      "zelfde model, tweede team"
+     ]
+    ],
+    "mat": "Niets glipt erdoor omdat iemand het vergat. En het model was goed genoeg om te kopiëren.",
+    "tools": [
+     "NocoDB",
+     "Chatwoot",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "Een groeiplan op basis van data",
+    "nm": "Bedrijfsbrede OKR’s",
+    "k": "11 → 53 / mnd",
+    "before": "Het bedrijf moest het aantal installaties zo’n vijf keer zo groot maken, zonder nulmetingen of duidelijke eigenaren.",
+    "after": "OKR’s voor elke afdeling met echte nulmetingen, één eigenaar per doel en SLA-resultaten die automatisch uit HubSpot komen.",
+    "m": [
+     [
+      "Nu",
+      18,
+      "11 / mnd"
+     ],
+     [
+      "Doel",
+      88,
+      "53 / mnd"
+     ]
+    ],
+    "kp": [
+     [
+      "Tempo",
+      "11 → 53",
+      "installaties per maand"
+     ],
+     [
+      "Doel",
+      "160",
+      "installaties"
+     ],
+     [
+      "Data",
+      "Live",
+      "SLA-resultaten uit HubSpot"
+     ]
+    ],
+    "mat": "Elk team kent zijn getal en wie ervoor staat, en ziet het bijwerken zonder spreadsheet.",
+    "tools": [
+     "HubSpot",
+     "Google Workspace"
+    ]
+   },
+   {
+    "t": "Aannemers gerangschikt op bewijs",
+    "nm": "Volwassenheidsmodel voor EPC’s",
+    "k": "10+ EPC’s",
+    "before": "Installatieaannemers werden op gevoel beoordeeld.",
+    "after": "Een model met twee assen dat elke aannemer scoort op bewijsdiscipline en frictie in het veld.",
+    "kp": [
+     [
+      "Bereik",
+      "10+",
+      "installatieaannemers"
+     ],
+     [
+      "Hoogste risico",
+      "6.7",
+      "frictiesignalen per locatie"
+     ],
+     [
+      "Bewijs",
+      "41%",
+      "visueel bewijs, gemarkeerd"
+     ]
+    ],
+    "mat": "Opvolging gaat naar waar het risico echt zit.",
+    "tools": [
+     "Velddata",
+     "Excel"
+    ]
+   },
+   {
+    "t": "Procedures die zichzelf bijwerken",
+    "nm": "SOP-portaal",
+    "k": "1,291 tickets",
+    "before": "Procedures zaten in hoofden en in losse documenten.",
+    "after": "Elke fase, elk type en elke eigenschap gedocumenteerd, en daarna een portaal dat procedures uit Google Drive leest en zichzelf bijwerkt.",
+    "kp": [
+     [
+      "Gedocumenteerd",
+      "1,291",
+      "tickets"
+     ],
+     [
+      "Pipelines",
+      "13",
+      "van begin tot eind in kaart"
+     ],
+     [
+      "Documenten",
+      "21",
+      "offertedocumenten gekoppeld"
+     ]
+    ],
+    "mat": "Nieuwe collega’s leren het proces op één plek die nooit verouderd is.",
+    "tools": [
+     "Lovable",
+     "Google Drive",
+     "HubSpot"
+    ]
+   },
+   {
+    "t": "Expertise op afroep",
+    "nm": "Vijf AI-assistenten",
+    "k": "90%-drempel",
+    "before": "Expertkennis, van netaansluiting bij CFE tot klantonderhandeling, zat bij een paar mensen.",
+    "after": "Vijf assistenten: klantonderhandeling, interne communicatie, zakelijk schrijven, netaansluiting bij CFE en training voor installateurs.",
+    "kp": [
+     [
+      "Assistenten",
+      "5",
+      "gebouwd en geëvalueerd"
+     ],
+     [
+      "Kwaliteit",
+      "90%",
+      "minimale evaluatiescore"
+     ],
+     [
+      "Bereik",
+      "Installateurs",
+      "tot directie"
+     ]
+    ],
+    "mat": "Kennis waarvoor je vroeger één specifieke persoon nodig had, is nu voor iedereen beschikbaar, op een geteste standaard.",
+    "tools": [
+     "Claude",
+     "Prompt engineering"
+    ]
+   }
+  ],
+  "numH": "Als je maar negen getallen onthoudt.",
+  "numI": "De korte versie van alles hierboven.",
+  "uDays": "dagen",
+  "uQuarters": "kwartalen",
+  "n1": "frictie door ons bij een belangrijke enterprise-klant, van 69% naar 33% in 21 dagen",
+  "n2": "van de verkeerd gerouteerde tickets en meldingen verdwenen, omgebouwd binnen een budget van 20 uur",
+  "n3": "van idee naar een live ticketsysteem met 13 SLA’s",
+  "n4": "van de open Engineering-tickets bleek te laat, zichtbaar gemaakt met een dashboard dat ik op de HubSpot-API bouwde",
+  "n5": "CSAT vastgehouden als leidinggevende van Customer Support",
+  "n6": "op rij uitgeroepen tot top performer",
+  "n7": "zonnesystemen ondersteund door een supportteam van drie",
+  "n8": "installaties beheerd als analist, zes per dag, van maandag tot en met vrijdag",
+  "n9": "aangesloten op het net als Interconnection Manager",
+  "pathH": "Vier promoties in vijf jaar. <span class=\"mu\">Toen begon ik te bouwen.</span>",
+  "pathNote": "Bright, 2021 – 2026 · Niko Energy, 2026 – nu",
+  "climb": [
+   "Zes installaties per dag, 3,000+ in totaal",
+   "Top performer 8 kwartalen op rij; alle middenspanningsprojecten in Mexico",
+   "Support na installatie, klantbehoud en upgrades",
+   "6,000+ systemen ondersteund met een team van drie; ~4 MW aangesloten",
+   "CSAT boven 90%; team aangenomen en gecoacht",
+   "De negen systemen hierboven, in tien maanden"
+  ],
+  "kitH": "De toolkit.",
+  "kitI": "Geen muur vol logo’s. Wat elke tool doet in de systemen hierboven.",
+  "kit": [
+   "CRM en 13 ticketpipelines; API-bron voor dashboards en OKR’s",
+   "Ticketing, command centers en SLA-bewaking",
+   "Workflowautomatisering en routing op basis van rollen",
+   "Klantgesprekken gekoppeld aan meldingen",
+   "Realtime meldingen voor SLA’s en risico’s",
+   "Supportoperaties, CSAT en feedbackloops",
+   "App-databases en meldingen per dealfase",
+   "Interne apps, zoals het SOP-portaal dat zichzelf bijwerkt",
+   "Analyse, programmeren en AI-assistenten op maat",
+   "Versiebeheer en een AI-terminal om code live te zetten",
+   "Vast onderdeel van mijn dagelijkse bouwstack",
+   "Analyse en modellering",
+   "Sprintprioriteiten voor 10+ mensen",
+   "Documentatie en gedeelde operations"
+  ],
+  "photoAlt": "Portret van Luisen Moro",
+  "open": "Open voor een nieuwe rol · Direct beschikbaar",
+  "endH": "Jij hebt de data. Ik bouw het systeem.",
+  "endI": "Business Operations, Revenue Operations of Customer Success Operations. Bij voorkeur in solar en cleantech, en bij elk bedrijf dat wil groeien met systemen die vanzelf draaien.",
+  "emailBtn": "Mail me",
+  "cEmail": "E-mail",
+  "cBased": "Locatie",
+  "cBasedV": "Mexico-Stad · Klaar voor remote",
+  "copyBtn": "Kopieer e-mailadres ›",
+  "copied": "E-mailadres gekopieerd.",
+  "foot": "Spaans moedertaal · Engels C2 · Nederlands A2",
+  "dg": {
+   "Lh": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Veldberichten"
+   ],
+   "Rh": [
+    "SLA-meldingen",
+    "Dashboards",
+    "Slimme routing",
+    "AI-assistenten"
+   ],
+   "short": [
+    "HubSpot",
+    "Zendesk",
+    "Freshdesk",
+    "Veld",
+    "Meldingen",
+    "KPI’s",
+    "Routing",
+    "AI"
+   ],
+   "dataIn": "Data erin",
+   "outcomes": "Resultaat",
+   "hub": "Systemen die ik bouw",
+   "hub2": "API’s · automatisering · AI"
+  }
+ }
+};
+let L='en';try{const v=localStorage.getItem('lang');if(I18N[v])L=v}catch(e){}
+let T=I18N[L];
+const applyStatic=()=>{
+ document.documentElement.lang=L;document.title=T.title;
+ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T[e.dataset.i]});
+ document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=T[e.dataset.ih]});
+ document.querySelectorAll('[data-ia]').forEach(e=>e.dataset.ia.split(';').forEach(p=>{const[a,k]=p.split(':');e.setAttribute(a,T[k])}));
+ document.querySelectorAll('.nums b[data-u]').forEach(b=>{b.dataset.s=T[b.dataset.u];if(!b.dataset.run)b.innerHTML=esc(b.dataset.p||'')+(+b.dataset.c).toLocaleString('en-US')+`<small>${esc(b.dataset.s)}</small>`});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+};
+applyStatic();
+
 /* range */
-const range=[
- {t:'Solar energy',n:'5+ years',u:'Residential, commercial, medium voltage, multisite and enterprise',d:'Owned every large-demand medium-voltage project in Mexico as an analyst.'},
- {t:'Interconnection',n:'~4 MW',u:'Interconnected with CFE across residential and industrial installations',d:'Led the interconnection process, coordinating project managers, QA and the utility.'},
- {t:'Customer Success',n:'Post-install',u:'Retention, promoters and system upgrades',d:'Managed the support stage after installation and coached analysts on cancellations and upgrade proposals.'},
- {t:'Customer Support',n:'>90% CSAT',u:'Held while supporting 6,000+ solar systems with a team of three',d:'Set the standards: 30-minute response on priority channels, 4-hour acknowledgment, 12-hour first response.'},
- {t:'Business Operations',n:'11 → 53',u:'Installations per month the OKRs were built for',d:'Company-wide OKRs with real baselines, an owner per area and SLA results fed from HubSpot.'},
- {t:'Strategic marketing',n:'Summa Cum Laude',u:'B.A. Strategic & Innovation Marketing, 2018',d:'Where the habit started: understand the customer first, then design around them.'},
- {t:'Data analysis',n:'6,600+',u:'Field messages analyzed to find root causes',d:'SQL, APIs and spreadsheets: from raw data to a decision in days.'},
- {t:'Systems design',n:'13 SLAs',u:'Live in under 10 days',d:'Ticketing, command centers and dashboards that teams run on every day.'},
- {t:'Automation',n:'100% → 0%',u:'Misrouted tickets and alerts',d:'Rebuilt routing around roles in n8n, NocoDB and Chatwoot within 20 hours.'},
- {t:'Code & AI',n:'5 assistants',u:'Each held to a 90% evaluation bar',d:'Built with Claude, Claude Code, GitHub and Warp.'}
-];
 const rl=document.getElementById('rl'),rp=document.getElementById('rp');
-rl.innerHTML=range.map((r,i)=>`<li><button type="button" role="tab" id="rt${i}" aria-selected="false">${esc(r.t)}</button></li>`).join('');
+const renderR=()=>{rl.innerHTML=T.range.map((r,i)=>`<li><button type="button" role="tab" id="rt${i}" aria-selected="false">${esc(r.t)}</button></li>`).join('')};
+renderR();
 let ri=0,rTimer=null,paused=false;
-const showR=i=>{ri=i;const r=range[i];
+const showR=i=>{ri=i;const r=T.range[i];
  rl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));
  rp.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;flex:1"><p class="k">${esc(r.t)}</p><p class="n">${esc(r.n)}</p><p class="u">${esc(r.u)}</p><p class="d">${esc(r.d)}</p></div><div class="prog"><b class="${reduce||paused?'':'run'}"></b></div>`;
- clearTimeout(rTimer);if(!reduce&&!paused)rTimer=setTimeout(()=>showR((ri+1)%range.length),3400)};
+ clearTimeout(rTimer);if(!reduce&&!paused)rTimer=setTimeout(()=>showR((ri+1)%T.range.length),3400)};
 rl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;paused=true;showR(+b.id.slice(2))});
-rl.addEventListener('keydown',e=>{const n=range.length;let j=null;if(e.key=='ArrowDown'||e.key=='ArrowRight')j=(ri+1)%n;if(e.key=='ArrowUp'||e.key=='ArrowLeft')j=(ri+n-1)%n;if(j!=null){e.preventDefault();paused=true;showR(j);document.getElementById('rt'+j).focus()}});
+rl.addEventListener('keydown',e=>{const n=T.range.length;let j=null;if(e.key=='ArrowDown'||e.key=='ArrowRight')j=(ri+1)%n;if(e.key=='ArrowUp'||e.key=='ArrowLeft')j=(ri+n-1)%n;if(j!=null){e.preventDefault();paused=true;showR(j);document.getElementById('rt'+j).focus()}});
 showR(0);
 
+/* method */
+const renderM=()=>{document.getElementById('meth').innerHTML=T.meth.map(m=>`<div class="ms"><i>${esc(m.i)}</i><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="ex"><em>${esc(m.em)}</em><b>${esc(m.b)}</b><span>${esc(m.s)}</span></div></div>`).join('')};
+renderM();
+
 /* systems */
-const sys=[
- {t:'Field friction on a key enterprise account',nm:'Root cause analysis',k:'69% → 33%',before:'Installations kept going wrong on a key enterprise account and every team blamed another. 69% of frictions traced back to us.',after:'6,600+ field messages classified by cause. Our root causes fixed one by one.',m:[['Before',69,'69%'],['After',33,'33%']],kp:[['Time','21 days','from data to result'],['Scale','6,600+','field messages'],['Result','−52%','frictions caused by us']],mat:'An enterprise relationship back on solid ground, with proof of what was ours to fix.',tools:['Field data','Data analysis','Excel']},
- {t:'One view of 13 ticket queues',nm:'TicketDex dashboard',k:'92% overdue',before:'13 HubSpot pipelines and no single view of what was late. Priorities set by whoever shouted loudest.',after:'A dashboard on the HubSpot API with SLA, overdue and saturation metrics for every pipeline.',kp:[['Scope','13','pipelines in one view'],['Found','92%','Engineering tickets overdue'],['Load','5.67x','Engineering saturation']],mat:'The bottleneck finally had a number, so leadership could act on capacity instead of anecdotes.',tools:['HubSpot API','Dashboards']},
- {t:'Tickets that reach the right person',nm:'Role-based routing',k:'100% → 0%',before:'Tickets and alerts were assigned to people, not roles. Every time someone changed seats, everything went to the wrong place.',after:'Routing rebuilt around roles across the automation, database and chat layers.',m:[['Before',100,'100%'],['After',0,'0%']],kp:[['Budget','20 hours','to rebuild'],['Misrouted','0%','down from 100%'],['Layers','3','n8n, NocoDB, Chatwoot']],mat:"No customer request lost in a former teammate's inbox.",tools:['n8n','NocoDB','Chatwoot']},
- {t:'SLAs measured for the first time',nm:'SLA ticketing system',k:'<10 days',before:'SLAs existed on paper for the training academy. Nobody had ever measured them.',after:'A ticketing system with 13 SLAs, automatic deadlines, Kanban board, overdue detection and Slack alerts.',m:[['Target',80,'80%'],['Measured',70,'60–80%']],kp:[['Build time','<10 days','idea to live'],['SLAs','13','with automatic deadlines'],['Compliance','60–80%','vs. an 80% target']],mat:'A real baseline: the team knows exactly how far it is from its promise.',tools:['NocoDB','Slack']},
- {t:'Follow-up that does not depend on memory',nm:'Operations command center',k:'5 → 1',before:'Collections, O&M, upsells, installations and retention were followed up from memory.',after:'One command center with automatic overdue and at-risk alerts, linked to Chatwoot and HubSpot.',kp:[['Workflows','5 → 1','in a single hub'],['Alerts','Automatic','overdue and at-risk'],['Replicated','Academy','same model, second team']],mat:'Nothing slips because someone forgot. And the model was good enough to copy.',tools:['NocoDB','Chatwoot','HubSpot']},
- {t:'A growth plan grounded in data',nm:'Company-wide OKRs',k:'11 → 53 / mo',before:'The company had to grow installations about fivefold, without baselines or clear owners.',after:'OKRs for every area with real baselines, an owner each, and SLA key results fed automatically from HubSpot.',m:[['Today',18,'11 / mo'],['Target',88,'53 / mo']],kp:[['Pace','11 → 53','installations a month'],['Goal','160','installations'],['Data','Live','SLA results from HubSpot']],mat:'Every team knows its number, who owns it, and sees it update without a spreadsheet.',tools:['HubSpot','Google Workspace']},
- {t:'Contractors ranked by evidence',nm:'EPC vendor maturity model',k:'10+ EPCs',before:'Installation contractors were judged by feel.',after:'A two-axis model scoring evidence discipline and field friction for every contractor.',kp:[['Scope','10+','installation contractors'],['Riskiest','6.7','friction signals per site'],['Evidence','41%','visual evidence, flagged']],mat:'Follow-up effort goes where the risk actually is.',tools:['Field data','Excel']},
- {t:'Procedures that update themselves',nm:'SOP portal',k:'1,291 tickets',before:"Procedures lived in people's heads and scattered documents.",after:'Every stage, type and property documented, then a portal that reads procedures from Google Drive and updates itself.',kp:[['Documented','1,291','tickets'],['Pipelines','13','mapped end to end'],['Docs','21','quoting documents integrated']],mat:'New people learn the process from one place that is never out of date.',tools:['Lovable','Google Drive','HubSpot']},
- {t:'Expertise on demand',nm:'Five AI assistants',k:'90% bar',before:'Expert knowledge, from CFE interconnection to customer negotiation, sat with a few people.',after:'Five assistants: customer negotiation, internal communication, executive writing, CFE interconnection and installer training.',kp:[['Assistants','5','built and evaluated'],['Quality','90%','minimum evaluation score'],['Reach','Installers','to executives']],mat:'Know-how that used to need a specific person is now available to anyone, at a tested standard.',tools:['Claude','Prompt engineering']}
-];
 const tabs=document.getElementById('tabs'),stage=document.getElementById('stage');
-tabs.innerHTML=sys.map((s,i)=>`<button type="button" role="tab" id="st${i}" aria-selected="false"><span>${esc(s.t)}</span><b>${esc(s.k)}</b></button>`).join('');
+const renderT=()=>{tabs.innerHTML=T.sys.map((s,i)=>`<button type="button" role="tab" id="st${i}" aria-selected="false"><span>${esc(s.t)}</span><b>${esc(s.k)}</b></button>`).join('')};
+renderT();
 let si=0;
 const meter=s=>s.m?`<div class="meter">${s.m.map(([l,w,v],i)=>`<div class="r${i?' now':''}"><span>${esc(l)}</span><div class="tr"><b data-w="${Math.max(w,.8)}"></b></div><span class="v">${esc(v)}</span></div>`).join('')}</div>`:'';
-const showS=(i,focus)=>{si=i;const s=sys[i];
+const showS=(i,focus)=>{si=i;const s=T.sys[i],u=T.ui;
  tabs.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k==i));
  stage.innerHTML=`<div class="fade"><p class="nm">${esc(s.nm)}</p><h3>${esc(s.t)}</h3>
- <div class="ba"><div class="bf"><small>Before</small><p>${esc(s.before)}</p></div><div class="af"><small>What I built</small><p>${esc(s.after)}</p></div></div>
+ <div class="ba"><div class="bf"><small>${esc(u.before)}</small><p>${esc(s.before)}</p></div><div class="af"><small>${esc(u.built)}</small><p>${esc(s.after)}</p></div></div>
  ${meter(s)}
  <div class="kpis">${s.kp.map(([a,b,c])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b><span>${esc(c)}</span></div>`).join('')}</div>
- <p class="mat"><b>Why it mattered.</b> <span class="mu">${esc(s.mat)}</span></p>
+ <p class="mat"><b>${esc(u.why)}</b> <span class="mu">${esc(s.mat)}</span></p>
  <div class="tools">${s.tools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
- <div class="nx"><button type="button" id="sp" aria-label="Previous system">‹</button><button type="button" id="sn">Next system ›</button></div></div>`;
+ <div class="nx"><button type="button" id="sp" aria-label="${esc(u.prev)}">‹</button><button type="button" id="sn">${esc(u.next)}</button></div></div>`;
  const bars=stage.querySelectorAll('.tr b');
  if(reduce)bars.forEach(b=>b.style.width=b.dataset.w+'%');else requestAnimationFrame(()=>requestAnimationFrame(()=>bars.forEach(b=>b.style.width=b.dataset.w+'%')));
  if(focus){const t=document.getElementById('st'+i);t.focus();t.scrollIntoView({block:'nearest',inline:'nearest'})}};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showS(+b.id.slice(2))});
-tabs.addEventListener('keydown',e=>{const n=sys.length;if(e.key=='ArrowDown'||e.key=='ArrowRight'){e.preventDefault();showS((si+1)%n,1)}if(e.key=='ArrowUp'||e.key=='ArrowLeft'){e.preventDefault();showS((si+n-1)%n,1)}});
-stage.addEventListener('click',e=>{const n=sys.length;if(e.target.id=='sn')showS((si+1)%n);if(e.target.id=='sp')showS((si+n-1)%n)});
+tabs.addEventListener('keydown',e=>{const n=T.sys.length;if(e.key=='ArrowDown'||e.key=='ArrowRight'){e.preventDefault();showS((si+1)%n,1)}if(e.key=='ArrowUp'||e.key=='ArrowLeft'){e.preventDefault();showS((si+n-1)%n,1)}});
+stage.addEventListener('click',e=>{const n=T.sys.length;if(e.target.id=='sn')showS((si+1)%n);if(e.target.id=='sp')showS((si+n-1)%n)});
 showS(0);
 
 /* climb */
 const climb=[
- {y:'2021',t:'Customer Experience Analyst',p:'Six installations a day, 3,000+ in total',c:'Bright'},
- {y:'2021 – 2023',t:'Senior CX Analyst',p:'Top performer 8 quarters in a row; all medium-voltage projects in Mexico',c:'Bright'},
- {y:'2023',t:'Customer Success Manager',p:'Post-installation support, retention and upgrades',c:'Bright'},
- {y:'2024',t:'Support & Interconnection Ops Manager',p:'6,000+ systems supported with a team of three; ~4 MW interconnected',c:'Bright'},
- {y:'2025',t:'Support & EPC Partner Manager',p:'CSAT above 90%; hired and coached the team',c:'Bright'},
- {y:'2026',t:'Business Operations Manager',p:'The nine systems above, in ten months',c:'Niko Energy',now:1}
+ {y:'2021',t:'Customer Experience Analyst',c:'Bright'},
+ {y:'2021 – 2023',t:'Senior CX Analyst',c:'Bright'},
+ {y:'2023',t:'Customer Success Manager',c:'Bright'},
+ {y:'2024',t:'Support & Interconnection Ops Manager',c:'Bright'},
+ {y:'2025',t:'Support & EPC Partner Manager',c:'Bright'},
+ {y:'2026',t:'Business Operations Manager',c:'Niko Energy',now:1}
 ];
-document.getElementById('climb').innerHTML=climb.map((c,i)=>`<div class="st${c.now?' now':''}"><span class="yr">${esc(c.y)}</span><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p><div class="blk" style="height:${48+i*34}px"><span>${esc(c.c)}</span></div></div>`).join('');
+const renderC=()=>{document.getElementById('climb').innerHTML=climb.map((c,i)=>`<div class="st${c.now?' now':''}"><span class="yr">${esc(c.y)}</span><h3>${esc(c.t)}</h3><p>${esc(T.climb[i])}</p><div class="blk" style="height:${48+i*34}px"><span>${esc(c.c)}</span></div></div>`).join('')};
+renderC();
 
 /* toolkit */
-const kit=[['HubSpot','CRM and 13 ticket pipelines; API source for dashboards and OKRs'],['NocoDB','Ticketing, command centers and SLA tracking'],['n8n','Workflow automation and role-based routing'],['Chatwoot','Customer conversations wired into alerts'],['Slack','Real-time SLA and at-risk alerts'],['Zendesk · Freshdesk','Support operations, CSAT and feedback loops'],['Supabase','App databases and deal-stage notifications'],['Lovable','Internal apps, like the self-updating SOP portal'],['Claude · Claude Code','Analysis, coding and custom AI assistants'],['GitHub · Warp','Version control and an AI terminal for shipping code'],['Docket','Part of the daily build stack'],['SQL · Excel','Analysis and modelling'],['Scrum · Kanban','Sprint priorities across 10+ people'],['Google Workspace','Documentation and shared operations']];
-document.getElementById('kit').innerHTML=kit.map(([a,b])=>`<div class="kr"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const kit=["HubSpot", "NocoDB", "n8n", "Chatwoot", "Slack", "Zendesk · Freshdesk", "Supabase", "Lovable", "Claude · Claude Code", "GitHub · Warp", "Docket", "SQL · Excel", "Scrum · Kanban", "Google Workspace"];
+const renderK=()=>{document.getElementById('kit').innerHTML=kit.map((a,i)=>`<div class="kr"><b>${esc(a)}</b><span>${esc(T.kit[i])}</span></div>`).join('')};
+renderK();
 
 /* chaos to order */
 const cz=document.getElementById('cz'),box=document.getElementById('chaos'),caseEl=document.getElementById('case');
 const N=120;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const pts=Array.from({length:N},()=>({rx:rnd(),ry:rnd()}));
-const groups=['Ours','Contractor','Client site','Utility','Logistics'],counts=[40,32,22,16,10];
+const counts=[40,32,22,16,10];
 const ord=[],idx=[];counts.forEach((c,g)=>{for(let k=0;k<c;k++){ord.push(g);idx.push(k)}});
 let state='before';
-const layout=()=>{const W=box.clientWidth,H=box.clientHeight;const r=Math.max(3,Math.min(6,W/90)),gap=r*2.7,colW=W/groups.length,per=Math.max(2,Math.floor((colW-8)/gap));
+const layout=()=>{const W=box.clientWidth,H=box.clientHeight;const r=Math.max(3,Math.min(6,W/90)),gap=r*2.7,colW=W/counts.length,per=Math.max(2,Math.floor((colW-8)/gap));
  return{W,H,r,pos:pts.map((p,i)=>{const g=ord[i],k=idx[i];
   const after=state=='after';
   const x=after?g*colW+colW/2-((per-1)*gap)/2+(k%per)*gap:12+p.rx*(W-24);
   const y=after?H-30-Math.floor(k/per)*gap:12+p.ry*(H-48);
   const gold=after?g==0:(i*37%N)<83;return[x,y,gold]}),colW}};
 const drawC=()=>{const{W,H,r,pos,colW}=layout();if(!W||!H)return;
- cz.innerHTML=pos.map(([x,y,g])=>`<circle cx="0" cy="0" r="${r}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)" fill="${g?'var(--gold)':'var(--faint)'}"/>`).join('')+groups.map((g,k)=>`<text x="${k*colW+colW/2}" y="${H-6}" text-anchor="middle" style="opacity:${state=='after'?1:0}">${esc(W<420?g.split(' ')[0]:g)}</text>`).join('')};
+ cz.innerHTML=pos.map(([x,y,g])=>`<circle cx="0" cy="0" r="${r}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)" fill="${g?'var(--gold)':'var(--faint)'}"/>`).join('')+T.groups.map((g,k)=>`<text x="${k*colW+colW/2}" y="${H-6}" text-anchor="middle" style="opacity:${state=='after'?1:0}">${esc(W<420?g.split(' ')[0]:g)}</text>`).join('')};
 const moveC=()=>{const cs=cz.querySelectorAll('circle');if(!cs.length){drawC();return}const{pos}=layout();
  cs.forEach((c,i)=>{c.style.transform=`translate(${pos[i][0].toFixed(1)}px,${pos[i][1].toFixed(1)}px)`;c.setAttribute('fill',pos[i][2]?'var(--gold)':'var(--faint)')});
  cz.querySelectorAll('text').forEach(t=>t.style.opacity=state=='after'?1:0)};
-const copy={before:[['6,600+','scattered across chats, no structure'],['69%','nobody could prove which were ours'],['Unknown','every team pointed at another'],['Day 0','a key enterprise account at risk']],after:[['6,600+','every message sorted by root cause'],['33%','down from 69%, a 52% cut'],['Fixed','our root causes, one by one'],['Day 21','with proof of what was ours']]};
 const setState=s=>{state=s;
  document.getElementById('bBefore').setAttribute('aria-pressed',s=='before');document.getElementById('bAfter').setAttribute('aria-pressed',s=='after');
  caseEl.classList.toggle('after',s=='after');
- copy[s].forEach(([a,b],k)=>{document.getElementById('s'+(k+1)).firstChild.nodeValue=a;document.getElementById('s'+(k+1)+'s').textContent=b});
+ T.copy[s].forEach(([a,b],k)=>{document.getElementById('s'+(k+1)).firstChild.nodeValue=a;document.getElementById('s'+(k+1)+'s').textContent=b});
  moveC()};
 let auto=true;
 document.getElementById('bBefore').addEventListener('click',()=>{auto=false;setState('before')});
@@ -455,24 +2214,22 @@ const ioC=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ioC.
 ioC.observe(box);
 
 /* count up */
-const ioN=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;ioN.unobserve(e.target);const b=e.target,to=+b.dataset.c,pre=b.dataset.p||'',suf=b.dataset.s||'',t0=performance.now();
- const unit=suf=='%'||suf=='+'?suf:`<small>${esc(suf)}</small>`;
- const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');b.innerHTML=esc(pre)+v+unit;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
+const ioN=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;ioN.unobserve(e.target);const b=e.target;b.dataset.run=1;const to=+b.dataset.c,pre=b.dataset.p||'',suf=b.dataset.s||'',t0=performance.now();
+ const unit=()=>{const u=b.dataset.s||'';return u=='%'||u=='+'?u:`<small>${esc(u)}</small>`};
+ const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');b.innerHTML=esc(pre)+v+unit();if(k<1)requestAnimationFrame(step);else delete b.dataset.run};requestAnimationFrame(step)})},{threshold:.6});
 if(!reduce)document.querySelectorAll('.nums b').forEach(b=>ioN.observe(b));
 
 /* copy email */
 const ph=document.getElementById('ph');
 if(!reduce&&'IntersectionObserver' in window){ph.classList.add('fx');const ioP=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ph.classList.add('in');ioP.disconnect()}})},{threshold:.2});ioP.observe(ph)}
-document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText('luisenmoro@gmail.com');o.textContent='Email copied.'}catch(e){o.textContent='luisenmoro@gmail.com'}});
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText('luisenmoro@gmail.com');o.textContent=T.copied}catch(e){o.textContent='luisenmoro@gmail.com'}});
 
 /* hero diagram */
-const Lh=['HubSpot','Zendesk','Freshdesk','Field messages'],Rh=['SLA alerts','Dashboards','Smart routing','AI assistants'];
-const short={'Field messages':'Field','Smart routing':'Routing','AI assistants':'AI','SLA alerts':'Alerts','Dashboards':'KPIs'};
 const s=document.getElementById('sv'),f=document.getElementById('fig');
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>`;
 const draw=()=>{
  const W=f.clientWidth,H=f.clientHeight;if(!W||!H)return;
- const vert=W<560;let out='';const paths=[];let hub;
+ const vert=W<560;let out='';const paths=[];let hub;const{Lh,Rh,short}=T.dg;
  if(!vert){
   const xl=Math.min(150,W*.16),xr=W-xl,cy=H/2,hw=Math.min(250,W*.26),hh=Math.min(150,H*.4);
   hub={x:W/2-hw/2,y:cy-hh/2,w:hw,h:hh};
@@ -482,7 +2239,7 @@ const draw=()=>{
   out+=paths.map(d=>`<path d="${d}" fill="none" stroke="var(--faint)" stroke-width="1.3"/>`).join('');
   out+=Lh.map((t,i)=>dot(xl,ys(i))+`<text x="${xl-14}" y="${ys(i)+5}" text-anchor="end">${esc(t)}</text>`).join('');
   out+=Rh.map((t,i)=>dot(xr,ys(i))+`<text x="${xr+14}" y="${ys(i)+5}" text-anchor="start">${esc(t)}</text>`).join('');
-  out+=`<text class="m" x="${xl-14}" y="${ys(0)-30}" text-anchor="end">Data in</text><text class="m" x="${xr+14}" y="${ys(0)-30}">Outcomes</text>`;
+  out+=`<text class="m" x="${xl-14}" y="${ys(0)-30}" text-anchor="end">${esc(T.dg.dataIn)}</text><text class="m" x="${xr+14}" y="${ys(0)-30}">${esc(T.dg.outcomes)}</text>`;
  }else{
   const cx=W/2,hw=Math.min(260,W-48),hh=116,cy=H/2,yt=44,yb=H-58;
   hub={x:cx-hw/2,y:cy-hh/2,w:hw,h:hh};
@@ -490,18 +2247,24 @@ const draw=()=>{
   Lh.forEach((t,i)=>paths.push(`M${xs(i)} ${yt}C${xs(i)} ${yt+(hub.y-yt)*.6} ${cx} ${hub.y-(hub.y-yt)*.4} ${cx} ${hub.y}`));
   Rh.forEach((t,i)=>paths.push(`M${cx} ${hub.y+hh}C${cx} ${hub.y+hh+(yb-hub.y-hh)*.4} ${xs(i)} ${yb-(yb-hub.y-hh)*.6} ${xs(i)} ${yb}`));
   out+=paths.map(d=>`<path d="${d}" fill="none" stroke="var(--faint)" stroke-width="1.3"/>`).join('');
-  out+=Lh.map((t,i)=>dot(xs(i),yt)+`<text x="${xs(i)}" y="${yt-14}" text-anchor="middle">${esc(short[t]||t)}</text>`).join('');
-  out+=Rh.map((t,i)=>dot(xs(i),yb)+`<text x="${xs(i)}" y="${yb+26}" text-anchor="middle">${esc(short[t]||t)}</text>`).join('');
+  out+=Lh.map((t,i)=>dot(xs(i),yt)+`<text x="${xs(i)}" y="${yt-14}" text-anchor="middle">${esc(short[i])}</text>`).join('');
+  out+=Rh.map((t,i)=>dot(xs(i),yb)+`<text x="${xs(i)}" y="${yb+26}" text-anchor="middle">${esc(short[4+i])}</text>`).join('');
  }
  const {x,y,w,h}=hub;
  out+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="var(--panel)" stroke="var(--line)"/>`;
- out+=`<text class="h" x="${x+w/2}" y="${y+h/2-14}" text-anchor="middle">Systems I build</text><text class="m" x="${x+w/2}" y="${y+h/2+10}" text-anchor="middle">n8n · NocoDB · Claude</text><text class="m" x="${x+w/2}" y="${y+h/2+30}" text-anchor="middle">APIs · automations · AI</text>`;
+ out+=`<text class="h" x="${x+w/2}" y="${y+h/2-14}" text-anchor="middle">${esc(T.dg.hub)}</text><text class="m" x="${x+w/2}" y="${y+h/2+10}" text-anchor="middle">n8n · NocoDB · Claude</text><text class="m" x="${x+w/2}" y="${y+h/2+30}" text-anchor="middle">${esc(T.dg.hub2)}</text>`;
  if(!reduce){
   out+=[0,3,1,2].map((i,k)=>`<circle r="3.5" fill="var(--gold)" opacity="0"><set attributeName="opacity" to="1" begin="${k*.8}s"/><animateMotion dur="3.2s" begin="${k*.8}s" repeatCount="indefinite" path="${paths[i]}"/></circle><circle r="3.5" fill="var(--gold)" opacity="0"><set attributeName="opacity" to="1" begin="${k*.8+1.6}s"/><animateMotion dur="3.2s" begin="${k*.8+1.6}s" repeatCount="indefinite" path="${paths[4+i]}"/></circle>`).join('');
  }
  s.innerHTML=out;
 };
 const ro=new ResizeObserver(draw);ro.observe(f);
+
+/* language */
+const setLang=l=>{if(!I18N[l]||l==L)return;L=l;T=I18N[l];try{localStorage.setItem('lang',l)}catch(e){}
+ applyStatic();renderR();showR(ri);renderM();renderT();showS(si);renderC();renderK();drawC();setState(state);draw();
+ document.getElementById('copied').textContent=''};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)});
 }
 </script>
 </body>
