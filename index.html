@@ -267,7 +267,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section id="impact" class="pn">
   <div class="w">
-    <h2>If you remember six numbers.</h2>
+    <h2>If you remember nine numbers.</h2>
     <p class="intro">The short version of everything above.</p>
     <div class="nums">
       <div><b data-c="52" data-p="−" data-s="%">−52%</b><span>frictions caused by us on a key enterprise account, cut from 69% to 33% in 21 days</span></div>
@@ -276,6 +276,9 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div><b data-c="92" data-s="%">92%</b><span>of open Engineering tickets exposed as overdue by a dashboard I built on the HubSpot API</span></div>
       <div><b data-c="90" data-p="&gt;" data-s="%">&gt;90%</b><span>CSAT sustained while leading Customer Support</span></div>
       <div><b data-c="8" data-s="quarters">8<small>quarters</small></b><span>in a row recognized as top performer</span></div>
+      <div><b data-c="6000" data-s="+">6,000+</b><span>solar systems supported by a Support team of three</span></div>
+      <div><b data-c="3000" data-s="+">3,000+</b><span>installations managed as an analyst, six a day, Monday to Friday</span></div>
+      <div><b data-c="4" data-p="~" data-s="MW">~4<small>MW</small></b><span>interconnected to the grid as Interconnection Manager</span></div>
     </div>
   </div>
 </section>
@@ -325,9 +328,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* range */
 const range=[
  {t:'Solar energy',n:'5+ years',u:'Residential, commercial, medium voltage, multisite and enterprise',d:'Owned every large-demand medium-voltage project in Mexico as an analyst.'},
- {t:'Interconnection',n:'CFE',u:'Utility approvals for residential and industrial installations',d:'Led the interconnection process, coordinating project managers, QA and the utility.'},
+ {t:'Interconnection',n:'~4 MW',u:'Interconnected with CFE across residential and industrial installations',d:'Led the interconnection process, coordinating project managers, QA and the utility.'},
  {t:'Customer Success',n:'Post-install',u:'Retention, promoters and system upgrades',d:'Managed the support stage after installation and coached analysts on cancellations and upgrade proposals.'},
- {t:'Customer Support',n:'>90% CSAT',u:'Held while leading the Support team',d:'Set the standards: 30-minute response on priority channels, 4-hour acknowledgment, 12-hour first response.'},
+ {t:'Customer Support',n:'>90% CSAT',u:'Held while supporting 6,000+ solar systems with a team of three',d:'Set the standards: 30-minute response on priority channels, 4-hour acknowledgment, 12-hour first response.'},
  {t:'Business Operations',n:'11 → 53',u:'Installations per month the OKRs were built for',d:'Company-wide OKRs with real baselines, an owner per area and SLA results fed from HubSpot.'},
  {t:'Strategic marketing',n:'Summa Cum Laude',u:'B.A. Strategic & Innovation Marketing, 2018',d:'Where the habit started: understand the customer first, then design around them.'},
  {t:'Data analysis',n:'6,600+',u:'Field messages analyzed to find root causes',d:'SQL, APIs and spreadsheets: from raw data to a decision in days.'},
@@ -381,10 +384,10 @@ showS(0);
 
 /* climb */
 const climb=[
- {y:'2021',t:'Customer Experience Analyst',p:'Residential and commercial installations',c:'Bright'},
+ {y:'2021',t:'Customer Experience Analyst',p:'Six installations a day, 3,000+ in total',c:'Bright'},
  {y:'2021 – 2023',t:'Senior CX Analyst',p:'Top performer 8 quarters in a row; all medium-voltage projects in Mexico',c:'Bright'},
  {y:'2023',t:'Customer Success Manager',p:'Post-installation support, retention and upgrades',c:'Bright'},
- {y:'2024',t:'Support & Interconnection Ops Manager',p:'Service standards; CFE interconnection approvals',c:'Bright'},
+ {y:'2024',t:'Support & Interconnection Ops Manager',p:'6,000+ systems supported with a team of three; ~4 MW interconnected',c:'Bright'},
  {y:'2025',t:'Support & EPC Partner Manager',p:'CSAT above 90%; hired and coached the team',c:'Bright'},
  {y:'2026',t:'Business Operations Manager',p:'The nine systems above, in ten months',c:'Niko Energy',now:1}
 ];
@@ -427,8 +430,8 @@ ioC.observe(box);
 
 /* count up */
 const ioN=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;ioN.unobserve(e.target);const b=e.target,to=+b.dataset.c,pre=b.dataset.p||'',suf=b.dataset.s||'',t0=performance.now();
- const unit=suf=='%'?'%':`<small>${esc(suf)}</small>`;
- const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-(1-k)**3));b.innerHTML=esc(pre)+v+unit;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
+ const unit=suf=='%'||suf=='+'?suf:`<small>${esc(suf)}</small>`;
+ const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');b.innerHTML=esc(pre)+v+unit;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.6});
 if(!reduce)document.querySelectorAll('.nums b').forEach(b=>ioN.observe(b));
 
 /* copy email */
